@@ -1,0 +1,628 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-brand="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPersonalityTest.org - Discover Who You Truly Are</title>
+    
+    <link rel="canonical" href="https://mypersonalitytest.org/support/">
+    
+    <link href="/static/css/output.ebb448e8c974.css" rel="stylesheet">
+    
+    <link href="/static/css/themes.dc8d5fb0e04b.css" rel="stylesheet">
+    
+    
+    <link rel="preload" href="/static/fontawesome/webfonts/fa-solid-900.1733cd69c1ac.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/fontawesome/css/fa-subset.d9083cea7c63.css">
+
+    
+
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon/favicon.b4ba589fdfd8.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon/apple-touch-icon.04d4c48ebd1a.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon/favicon-32x32.8a97856350de.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon/favicon-16x16.0977c18832f4.png">
+    <link rel="manifest" href="/static/favicon/site.053100cb84a5.webmanifest">
+    
+
+    <style>
+        /* Brand tokens — defaults reproduce the original look exactly.
+           Per-company "vibe" presets override these in css/themes.css,
+           scoped by <html data-brand="...">. */
+        :root {
+            --brand: #10b981;
+            --brand-hover: #059669;
+            --hero-from: #fef3e2;
+            --hero-via: #fed7aa;
+            --hero-to: #fdba74;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-via) 50%, var(--hero-to) 100%);
+        }
+        .brand-green {
+            color: var(--brand);
+        }
+        .bg-brand-green {
+            background-color: var(--brand);
+        }
+        .btn-brand {
+            background-color: var(--brand);
+            border-color: var(--brand);
+            color: white;
+        }
+        .btn-brand:hover {
+            background-color: var(--brand-hover);
+            border-color: var(--brand-hover);
+        }
+        .btn-outline.btn-brand {
+            background-color: transparent;
+            border-color: var(--brand);
+            color: var(--brand);
+        }
+        .btn-outline.btn-brand:hover {
+            background-color: var(--brand);
+            border-color: var(--brand);
+            color: white;
+        }
+        .stats-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .stats-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .stats-number {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .testimonial-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: var(--brand) #f1f5f9;
+        }
+        .testimonial-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-thumb {
+            background: var(--brand);
+            border-radius: 4px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-hover);
+        }
+        .testimonial-container {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            padding-bottom: 1rem;
+        }
+        .testimonial-card {
+            min-width: 350px;
+            max-width: 350px;
+            flex-shrink: 0;
+        }
+        @media (max-width: 640px) {
+            .testimonial-card {
+                min-width: 280px;
+                max-width: 280px;
+            }
+        }
+        .trustpilot-star {
+            color: #00b67a;
+        }
+        .scroll-indicator {
+            animation: bounce-horizontal 2s infinite;
+        }
+        @keyframes bounce-horizontal {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(0);
+            }
+            40% {
+                transform: translateX(10px);
+            }
+            60% {
+                transform: translateX(5px);
+            }
+        }
+        .fade-edge {
+            position: relative;
+        }
+        .fade-edge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(to left, #f9fafb, transparent);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            max-height: 300px;
+        }
+
+        .hamburger {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active .line1 {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        .hamburger.active .line2 {
+            opacity: 0;
+        }
+        .hamburger.active .line3 {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #374151;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .cta-section {
+            transition: all 0.3s ease;
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hidden-section {
+            display: none;
+        }
+    </style>
+
+    
+
+
+    <!-- Google Consent Mode v2 defaults — must load before GTM -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // EEA (EU 27 + Iceland, Liechtenstein, Norway) + UK
+    var __consentRequired = [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+        'IS', 'LI', 'NO',
+        'GB'
+    ];
+    var __cachedCountry = localStorage.getItem('cookie_consent_country');
+
+    // Only set denied defaults for EEA/UK users (or unknown first-time visitors)
+    if (!__cachedCountry || __consentRequired.indexOf(__cachedCountry) !== -1) {
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+    }
+</script>
+
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KKMLWBH7');</script>
+<!-- End Google Tag Manager -->
+
+    
+
+    
+
+</head>
+<body class="bg-white">
+    
+    <header class="bg-white py-4 shadow-sm relative z-10 header-container">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Main navbar -->
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    
+                    <i class="fas fa-lightbulb brand-green text-2xl"></i>
+                    <a href="/">
+                    <div class="flex flex-col">
+                        <span class="text-lg font-bold">MyPersonalityTest.org</span>
+                        <span class="text-xs text-gray-500 -mt-1">Science-Backed</span>
+                    </div>
+                    </a>
+                    
+                </div>
+
+                
+            </div>
+
+            <!-- Mobile menu -->
+            <div class="mobile-menu lg:hidden" id="mobileMenu">
+                <div class="pt-4 pb-2 space-y-3">
+                    <a href="/dashboard/support/" class="w-full btn btn-ghost text-gray-600 text-left justify-start">Support</a>
+                    <a href="/cdn-cgi/l/email-protection#3645434646594442765b4f465344455958575a5f424f4253454218594451" class="w-full btn btn-ghost text-gray-600 text-left justify-start">Email Us</a>
+                    <a href="/dashboard/profile/" class="w-full btn btn-brand text-left justify-start">My Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+
+    
+
+<main class="flex-grow">
+    <!-- Hero -->
+    <section class="px-6 lg:px-12 py-8 lg:py-10" style="background-color: #F9FAFB;">
+        <div class="max-w-2xl mx-auto text-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">We're Here to Help</h1>
+            <p class="text-gray-600">Tell us what you need and we'll take care of it — fast.</p>
+        </div>
+    </section>
+
+
+    <section class="px-6 lg:px-12 py-10 lg:py-14">
+        
+        <div class="max-w-2xl mx-auto">
+
+            <!-- Trust / urgency banner -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 mb-6">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fas fa-bolt text-emerald-600"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-900 mb-1">We resolve issues fast</p>
+                        <ul class="text-sm text-gray-700 space-y-1.5 mt-1 list-none">
+                            <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-500 mt-0.5"></i> Most requests are handled within a few hours</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-500 mt-0.5"></i> Cancellations and refunds are processed same-day</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-500 mt-0.5"></i> Avoid a 30-day dispute process — contact us directly</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promise stats -->
+            <div class="grid grid-cols-3 gap-3 mb-8">
+                <div class="flex flex-col items-center justify-center py-4 px-2 bg-white border border-gray-200 rounded-xl">
+                    <p class="text-xl sm:text-2xl font-bold text-emerald-600 leading-none">&lt;2h</p>
+                    <p class="text-[11px] sm:text-xs text-gray-500 mt-1.5">Avg. response</p>
+                </div>
+                <div class="flex flex-col items-center justify-center py-4 px-2 bg-white border border-gray-200 rounded-xl">
+                    <p class="text-xl sm:text-2xl font-bold text-emerald-600 leading-none">Same day</p>
+                    <p class="text-[11px] sm:text-xs text-gray-500 mt-1.5">Refunds & cancels</p>
+                </div>
+                <div class="flex flex-col items-center justify-center py-4 px-2 bg-white border border-gray-200 rounded-xl">
+                    <p class="text-xl sm:text-2xl font-bold text-emerald-600 leading-none">100%</p>
+                    <p class="text-[11px] sm:text-xs text-gray-500 mt-1.5">Resolution rate</p>
+                </div>
+            </div>
+
+            <!-- Form card -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 lg:p-8">
+                <h2 class="text-xl font-bold text-gray-900 mb-5">Submit Your Request</h2>
+
+                
+
+                <form id="supportForm" class="space-y-5" method="post">
+                    <input type="hidden" name="csrfmiddlewaretoken" value="8eduFMgnfJewEKYQRMcAqtv4P9tPYEZ7fIZp410W11bMYQ1GWJ1Had8sNCh5PSeM">
+                    
+                    <input type="hidden" name="form_rendered_at" value="MTc5NjkxMzM4OC43OTY1NjUz:1xbfG0:J74d5oHDlVIXOJ9bZZ0EfCVP-ZembxANlwJiIkOj85Q">
+                    <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                        <label for="id_contact_ref">Leave this field empty</label>
+                        <input type="text" name="contact_ref" id="id_contact_ref" value="" tabindex="-1" autocomplete="off">
+                    </div>
+                    <div>
+                        <label for="id_email" class="block text-sm font-medium text-gray-700 mb-1.5">
+                            Email Address <span class="text-red-500">*</span>
+                        </label>
+                        <input type="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors" placeholder="your.email@example.com" maxlength="320" required id="id_email">
+                    </div>
+
+                    <div>
+                        <label for="id_request_type" class="block text-sm font-medium text-gray-700 mb-1.5">
+                            Request Type
+                        </label>
+                        <select name="request_type" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors" required id="id_request_type">
+  <option value="" selected>Select a request type</option>
+
+  <option value="cancel-subscription">Cancel subscription</option>
+
+  <option value="refund-recent-charge">Refund recent charge</option>
+
+  <option value="other">Other</option>
+
+</select>
+                    </div>
+
+                    <div>
+                        <label for="id_message" class="block text-sm font-medium text-gray-700 mb-1.5">
+                            Message <span class="text-gray-400 font-normal">(optional)</span>
+                        </label>
+                        <textarea name="message" cols="40" rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors resize-vertical" placeholder="Please describe your issue or question in detail..." id="id_message">
+</textarea>
+                    </div>
+
+                    <button id="supportSubmitBtn" type="submit"
+                            class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3.5 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 text-[16px]">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Request
+                    </button>
+                </form>
+                <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+                    document.getElementById('supportForm').addEventListener('submit', function () {
+                        var btn = document.getElementById('supportSubmitBtn');
+                        btn.disabled = true;
+                        btn.classList.add('opacity-50', 'cursor-not-allowed');
+                        setTimeout(function () {
+                            btn.disabled = false;
+                            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                        }, 10000);
+                    });
+                </script>
+            </div>
+
+            <!-- No chargeback reassurance -->
+            <div class="mt-6 bg-amber-50 border border-amber-200 rounded-xl p-5">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fas fa-exclamation-triangle text-amber-600"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-900 mb-1">Please don't file a chargeback</p>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            Chargebacks can take weeks to resolve and may affect your account. We process cancellations and refunds the same day — it's much faster to let us handle it directly. We guarantee a resolution.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom trust line -->
+            <div class="flex items-center justify-center gap-3 sm:gap-6 mt-6 text-[10px] sm:text-sm text-gray-500">
+                <div class="flex items-center gap-1 sm:gap-1.5">
+                    <i class="fas fa-clock text-emerald-500 text-[9px] sm:text-sm"></i>
+                    <span>Fast response</span>
+                </div>
+                <div class="flex items-center gap-1 sm:gap-1.5">
+                    <i class="fas fa-shield-alt text-emerald-500 text-[9px] sm:text-sm"></i>
+                    <span>30-day guarantee</span>
+                </div>
+                <div class="flex items-center gap-1 sm:gap-1.5">
+                    <i class="fas fa-check-circle text-emerald-500 text-[9px] sm:text-sm"></i>
+                    <span>100% secure</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+</main>
+
+
+
+    
+<script>
+    var params = new URLSearchParams(window.location.search);
+    var type = params.get('type');
+    if (type) {
+        var select = document.getElementById('id_request_type');
+        if (select) select.value = type;
+    }
+</script>
+
+
+    <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init Ie Ts Ms Ee Es Rs capture Ge calculateEventProperties Os register register_once register_for_session unregister unregister_for_session js getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Ds Fs createPersonProfile Ls Ps opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Cs debug I As getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_uBNyTi2CFMuzmT1SZTkka9cpooJc4ggUYl5LyIkn34l', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+        autocapture: false,
+        // Disable $pageleave (auto-fires alongside every $pageview, ~25k/day,
+        // not used in any insight/funnel) and force-disable $web_vitals.
+        // Bare `capture_performance: false` was being overridden by remote
+        // project config; the object form pins it client-side.
+        capture_pageleave: false,
+        capture_performance: { web_vitals: false, network_timing: false },
+        disable_session_recording: true,
+        // Skip the /flags call posthog-js makes on every page load. Nothing in the
+        // browser reads a flag — every A/B test is bucketed server-side in
+        // quiz/views.py, where posthog-python evaluates flags locally (free) using
+        // POSTHOG_PERSONAL_API_KEY. That call was the ENTIRE PostHog bill: ~3.9M
+        // billable requests/month at ~$196, and ~90% of them came from page loads
+        // that never even registered a $pageview (crawlers, instant bounces), since
+        // /flags fires on init while events are batched and flushed later.
+        // Re-enable only if something client-side starts reading flags or surveys —
+        // survey display conditions go through /flags too.
+        advanced_disable_flags: true,
+    })
+</script>
+
+
+
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKMLWBH7"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    
+    <script>
+    
+
+    
+
+    
+</script>
+
+
+    <!-- JavaScript for mobile menu -->
+    
+
+    
+
+
+    
+<!-- Cookie Consent Banner -->
+<!-- Inline z-index (not Tailwind z-[70]) so we don't depend on a CSS rebuild.
+     Must sit above the quiz's bottom-progress bar (z-60) so the banner stays
+     clickable. Below the popup/interstitial overlays (z-100) — those are
+     full-screen and intentionally cover everything during their flow. -->
+<div id="cookie-consent-banner" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg p-4 hidden" style="z-index: 70;">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-sm text-gray-600 text-center sm:text-left">
+            We use cookies to measure site performance and improve your experience. By accepting, you consent to analytics and advertising cookies.
+        </p>
+        <div class="flex gap-2 shrink-0">
+            <button id="cookie-reject" class="btn btn-ghost btn-sm text-gray-600 border border-gray-300">Reject</button>
+            <button id="cookie-accept" class="btn btn-brand btn-sm">Accept</button>
+        </div>
+    </div>
+</div>
+<script>
+    (function() {
+        var STORAGE_KEY = 'cookie_consent';
+        var COUNTRY_KEY = 'cookie_consent_country';
+        // EEA (EU 27 + Iceland, Liechtenstein, Norway) + UK
+        var CONSENT_REQUIRED = [
+            'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+            'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+            'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+            'IS', 'LI', 'NO',
+            'GB'
+        ];
+
+        var SHOWN_KEY = 'cookie_banner_shown_tracked';
+        var bannerCountry = null;
+
+        // Accept-rate tracking. Sent instantly (not batched) because Reject
+        // opts PostHog out right after, which would drop a queued event.
+        function track(eventName) {
+            if (typeof posthog === 'undefined' || typeof posthog.capture !== 'function') return;
+            posthog.capture(eventName, {
+                consent_country: bannerCountry,
+                consent_language: 'en'
+            }, { send_instantly: true });
+        }
+
+        function updateConsent(granted) {
+            var state = granted ? 'granted' : 'denied';
+            gtag('consent', 'update', {
+                'ad_storage': state,
+                'ad_user_data': state,
+                'ad_personalization': state,
+                'analytics_storage': state
+            });
+            // PostHog is opted in by default. Only call opt_out for EEA
+            // users who explicitly reject — early events have already
+            // fired by the time this runs, but at least no new ones do.
+            if (!granted && typeof posthog !== 'undefined' && typeof posthog.opt_out_capturing === 'function') {
+                posthog.opt_out_capturing();
+            }
+        }
+
+        function showBanner(countryCode) {
+            bannerCountry = countryCode;
+            document.getElementById('cookie-consent-banner').classList.remove('hidden');
+            // The banner reappears on every page until a choice is made;
+            // count it once per browser session.
+            try {
+                if (sessionStorage.getItem(SHOWN_KEY)) return;
+                sessionStorage.setItem(SHOWN_KEY, '1');
+            } catch (e) {}
+            track('cookie_banner_shown');
+        }
+
+        function hideBanner() {
+            document.getElementById('cookie-consent-banner').classList.add('hidden');
+        }
+
+        function handleConsentFlow(countryCode) {
+            // Only require consent for EEA + UK users
+            if (CONSENT_REQUIRED.indexOf(countryCode) === -1) {
+                updateConsent(true);
+                return;
+            }
+
+            // EEA/UK: check for saved preference
+            var saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'granted') {
+                updateConsent(true);
+            } else if (saved === 'denied') {
+                // consent stays denied (defaults already set)
+            } else {
+                showBanner(countryCode);
+            }
+        }
+
+        // Check for cached country first
+        var cachedCountry = localStorage.getItem(COUNTRY_KEY);
+        if (cachedCountry) {
+            handleConsentFlow(cachedCountry);
+        } else {
+            // Fetch geolocation, then decide
+            fetch('/geolocation/')
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    var code = (data.country_code || 'US').toUpperCase();
+                    localStorage.setItem(COUNTRY_KEY, code);
+                    handleConsentFlow(code);
+                })
+                .catch(function() {
+                    // On error, assume US (no banner)
+                    localStorage.setItem(COUNTRY_KEY, 'US');
+                    updateConsent(true);
+                });
+        }
+
+        document.getElementById('cookie-accept').addEventListener('click', function() {
+            localStorage.setItem(STORAGE_KEY, 'granted');
+            track('cookie_consent_accepted');
+            updateConsent(true);
+            hideBanner();
+        });
+
+        document.getElementById('cookie-reject').addEventListener('click', function() {
+            localStorage.setItem(STORAGE_KEY, 'denied');
+            track('cookie_consent_rejected');
+            updateConsent(false);
+            hideBanner();
+        });
+    })();
+</script>
+
+    
+    
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"76ed305c36cf4456a4d40d6ec65c4356","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

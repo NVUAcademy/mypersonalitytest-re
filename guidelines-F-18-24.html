@@ -1,0 +1,706 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-brand="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPersonalityTest.org - Discover Who You Truly Are</title>
+    
+    <link rel="canonical" href="https://mypersonalitytest.org/guidelines/">
+    
+    <link href="/static/css/output.ebb448e8c974.css" rel="stylesheet">
+    
+    <link href="/static/css/themes.dc8d5fb0e04b.css" rel="stylesheet">
+    
+    
+    <link rel="preload" href="/static/fontawesome/webfonts/fa-solid-900.1733cd69c1ac.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/fontawesome/css/fa-subset.d9083cea7c63.css">
+
+    
+
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon/favicon.b4ba589fdfd8.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon/apple-touch-icon.04d4c48ebd1a.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon/favicon-32x32.8a97856350de.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon/favicon-16x16.0977c18832f4.png">
+    <link rel="manifest" href="/static/favicon/site.053100cb84a5.webmanifest">
+    
+
+    <style>
+        /* Brand tokens — defaults reproduce the original look exactly.
+           Per-company "vibe" presets override these in css/themes.css,
+           scoped by <html data-brand="...">. */
+        :root {
+            --brand: #10b981;
+            --brand-hover: #059669;
+            --hero-from: #fef3e2;
+            --hero-via: #fed7aa;
+            --hero-to: #fdba74;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-via) 50%, var(--hero-to) 100%);
+        }
+        .brand-green {
+            color: var(--brand);
+        }
+        .bg-brand-green {
+            background-color: var(--brand);
+        }
+        .btn-brand {
+            background-color: var(--brand);
+            border-color: var(--brand);
+            color: white;
+        }
+        .btn-brand:hover {
+            background-color: var(--brand-hover);
+            border-color: var(--brand-hover);
+        }
+        .btn-outline.btn-brand {
+            background-color: transparent;
+            border-color: var(--brand);
+            color: var(--brand);
+        }
+        .btn-outline.btn-brand:hover {
+            background-color: var(--brand);
+            border-color: var(--brand);
+            color: white;
+        }
+        .stats-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .stats-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .stats-number {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .testimonial-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: var(--brand) #f1f5f9;
+        }
+        .testimonial-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-thumb {
+            background: var(--brand);
+            border-radius: 4px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-hover);
+        }
+        .testimonial-container {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            padding-bottom: 1rem;
+        }
+        .testimonial-card {
+            min-width: 350px;
+            max-width: 350px;
+            flex-shrink: 0;
+        }
+        @media (max-width: 640px) {
+            .testimonial-card {
+                min-width: 280px;
+                max-width: 280px;
+            }
+        }
+        .trustpilot-star {
+            color: #00b67a;
+        }
+        .scroll-indicator {
+            animation: bounce-horizontal 2s infinite;
+        }
+        @keyframes bounce-horizontal {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(0);
+            }
+            40% {
+                transform: translateX(10px);
+            }
+            60% {
+                transform: translateX(5px);
+            }
+        }
+        .fade-edge {
+            position: relative;
+        }
+        .fade-edge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(to left, #f9fafb, transparent);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            max-height: 300px;
+        }
+
+        .hamburger {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active .line1 {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        .hamburger.active .line2 {
+            opacity: 0;
+        }
+        .hamburger.active .line3 {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #374151;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .cta-section {
+            transition: all 0.3s ease;
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hidden-section {
+            display: none;
+        }
+    </style>
+
+    
+    <style>
+        .hidden {
+            visibility: hidden;
+        }
+    </style>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #FED7AA 0%, #FDBA74 100%);
+        }
+
+        .loading-bar {
+            width: 0%;
+            animation: loadProgress 7s ease-out forwards;
+        }
+
+        @keyframes loadProgress {
+            0% {
+                width: 0%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        .spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+
+
+    <!-- Google Consent Mode v2 defaults — must load before GTM -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // EEA (EU 27 + Iceland, Liechtenstein, Norway) + UK
+    var __consentRequired = [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+        'IS', 'LI', 'NO',
+        'GB'
+    ];
+    var __cachedCountry = localStorage.getItem('cookie_consent_country');
+
+    // Only set denied defaults for EEA/UK users (or unknown first-time visitors)
+    if (!__cachedCountry || __consentRequired.indexOf(__cachedCountry) !== -1) {
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+    }
+</script>
+
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KKMLWBH7');</script>
+<!-- End Google Tag Manager -->
+
+    
+
+    
+
+</head>
+<body class="bg-white">
+    
+
+    
+    <div class="min-h-screen bg-white flex items-center justify-center">
+        <!-- Guidelines Screen -->
+        <div id="guidelines-screen" class="container mx-auto px-4 max-w-lg hidden">
+            <div class="bg-white rounded-xl shadow-xl border border-gray-200 fade-in">
+                <div class="p-8">
+                    <!-- Header -->
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-emerald-50 rounded-full mb-4">
+                            <svg class="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-3xl font-bold text-gray-800 mb-2">Test Guidelines</h1>
+                    </div>
+
+                    <!-- Guidelines List -->
+                    <div class="space-y-6 mb-8">
+                        <!-- Guideline 1 -->
+                        <div class="flex items-start space-x-4">
+                            <div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    Answer based on how you really are, not how you'd like to be seen.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Guideline 2 -->
+                        <div class="flex items-start space-x-4">
+                            <div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    Set aside 3–6 minutes of uninterrupted time for best accuracy.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Guideline 3 -->
+                        <div class="flex items-start space-x-4">
+                            <div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    Your first instinct is usually the most accurate — go with your gut.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="text-center">
+                        <a href="/quiz/" id="start-test-cta"
+                           class="bg-emerald-500 hover:bg-emerald-600 text-white border-none px-12 py-4 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 w-auto inline-block text-center">
+                            Start The Test
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="container mx-auto px-4 max-w-md">
+            <div class="card bg-white shadow-2xl fade-in">
+                <div class="card-body p-8 text-center">
+                    <!-- Spinning Icon -->
+                    <div class="flex justify-center mb-6">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-emerald-50 rounded-full">
+                            <svg class="w-10 h-10 text-emerald-500 spinner" fill="none" stroke="currentColor"
+                                 viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Main Text -->
+                    <h1 class="text-2xl font-bold text-gray-800 mb-2">
+                        Your test is being prepared
+                    </h1>
+
+                    <p class="text-gray-600 mb-8">
+                        We're setting up your personalized assessment experience
+                    </p>
+
+                    <!-- Progress Bar Container -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm text-gray-500 mb-2">
+                            <span>Initializing</span>
+                            <span id="percentage" style="display: none;">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                            <div class="loading-bar h-full bg-emerald-500 rounded-full transition-all duration-300"></div>
+                        </div>
+                    </div>
+
+                    <!-- Loading Steps -->
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <div class="flex items-center justify-center space-x-2" id="step1">
+                            <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                            <span>Loading question database</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-2 opacity-50" id="step2">
+                            <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                            <span>Preparing assessment logic</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-2 opacity-50" id="step3">
+                            <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                            <span>Finalizing your experience</span>
+                        </div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="mt-8 p-4 bg-emerald-50 rounded-lg">
+                        <div class="flex items-center justify-center space-x-2 text-emerald-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-sm font-medium">This will only take a moment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-6">
+                <p class="text-gray-600 text-sm">© 2026 MyPersonalityTest.org • Science-Backed Assessment</p>
+            </div>
+        </div>
+    </div>
+
+
+    
+    <script>
+        
+        const WAIT_SCALE = 1;
+        // Update percentage counter
+        let percentage = 0;
+        const percentageElement = document.getElementById('percentage');
+
+        const updatePercentage = setInterval(() => {
+            percentage += 1.43;
+            percentageElement.textContent = percentage + '%';
+
+            if (percentage >= 100) {
+                clearInterval(updatePercentage);
+                setTimeout(() => {
+                    // Hide loading screen and show guidelines
+                    document.getElementById('loading-screen').classList.add('hidden');
+                    document.getElementById('guidelines-screen').classList.remove('hidden');
+                }, 500 * WAIT_SCALE);
+            }
+        }, 100 * WAIT_SCALE);
+
+        // Update loading steps
+        setTimeout(() => {
+            document.getElementById('step1').classList.remove('opacity-50');
+            
+            document.getElementById('step1').querySelector('div').classList.add('bg-green-500');
+        }, 2100 * WAIT_SCALE);
+
+        setTimeout(() => {
+            document.getElementById('step2').classList.remove('opacity-50');
+            document.getElementById('step2').querySelector('.bg-gray-300').classList.remove('bg-gray-300');
+            document.getElementById('step2').querySelector('div').classList.add('bg-emerald-500', 'animate-pulse');
+        }, 2800 * WAIT_SCALE);
+
+        setTimeout(() => {
+            document.getElementById('step2').querySelector('.bg-emerald-500').classList.remove('bg-emerald-500', 'animate-pulse');
+            document.getElementById('step2').querySelector('div').classList.add('bg-green-500');
+
+            document.getElementById('step3').classList.remove('opacity-50');
+            document.getElementById('step3').querySelector('.bg-gray-300').classList.remove('bg-gray-300');
+            document.getElementById('step3').querySelector('div').classList.add('bg-emerald-500', 'animate-pulse');
+        }, 4900 * WAIT_SCALE);
+
+        setTimeout(() => {
+            document.getElementById('step3').querySelector('.bg-emerald-500').classList.remove('bg-emerald-500', 'animate-pulse');
+            document.getElementById('step3').querySelector('div').classList.add('bg-green-500');
+        }, 6700 * WAIT_SCALE);
+    </script>
+
+    <script>
+        
+        fetch('/geolocation/');
+    </script>
+
+    
+    <script>
+        // Cold entry (e.g. the landing-skip-to-guidelines test variant arrives
+        // here without ever loading the landing page). The champ session is
+        // not initialized, so kick off init-session in the background. The
+        // ~7s loading screen above means it finishes long before "Start The
+        // Test" is visible — this keeps the CheckoutChamp call off the render
+        // path. The CTA still waits on this promise as a safety net.
+        var champSessionReady = fetch("/init-session/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "LVR7sdrYwq4AikRuISC9xFB1sUWTzKPKA4tkRyCwQ1aAKZ9Tw8zaN7LCs5qTGYKT",
+            },
+            body: JSON.stringify({ current_url: window.location.href }),
+            keepalive: true,
+        }).catch(function (err) {
+            if (console) console.warn("init_champ failed", err);
+        });
+
+        (function () {
+            var cta = document.getElementById('start-test-cta');
+            if (!cta) return;
+            cta.addEventListener('click', function (e) {
+                e.preventDefault();
+                var go = function () { window.location.href = cta.getAttribute('href'); };
+                champSessionReady.then(go, go);
+            });
+        })();
+    </script>
+    
+
+
+    <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init Ie Ts Ms Ee Es Rs capture Ge calculateEventProperties Os register register_once register_for_session unregister unregister_for_session js getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Ds Fs createPersonProfile Ls Ps opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Cs debug I As getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_uBNyTi2CFMuzmT1SZTkka9cpooJc4ggUYl5LyIkn34l', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+        autocapture: false,
+        // Disable $pageleave (auto-fires alongside every $pageview, ~25k/day,
+        // not used in any insight/funnel) and force-disable $web_vitals.
+        // Bare `capture_performance: false` was being overridden by remote
+        // project config; the object form pins it client-side.
+        capture_pageleave: false,
+        capture_performance: { web_vitals: false, network_timing: false },
+        disable_session_recording: true,
+        // Skip the /flags call posthog-js makes on every page load. Nothing in the
+        // browser reads a flag — every A/B test is bucketed server-side in
+        // quiz/views.py, where posthog-python evaluates flags locally (free) using
+        // POSTHOG_PERSONAL_API_KEY. That call was the ENTIRE PostHog bill: ~3.9M
+        // billable requests/month at ~$196, and ~90% of them came from page loads
+        // that never even registered a $pageview (crawlers, instant bounces), since
+        // /flags fires on init while events are batched and flushed later.
+        // Re-enable only if something client-side starts reading flags or surveys —
+        // survey display conditions go through /flags too.
+        advanced_disable_flags: true,
+    })
+</script>
+
+
+
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKMLWBH7"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    
+    <script>
+    
+
+    
+
+    
+</script>
+
+
+    <!-- JavaScript for mobile menu -->
+    
+
+    
+
+
+    
+<!-- Cookie Consent Banner -->
+<!-- Inline z-index (not Tailwind z-[70]) so we don't depend on a CSS rebuild.
+     Must sit above the quiz's bottom-progress bar (z-60) so the banner stays
+     clickable. Below the popup/interstitial overlays (z-100) — those are
+     full-screen and intentionally cover everything during their flow. -->
+<div id="cookie-consent-banner" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg p-4 hidden" style="z-index: 70;">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-sm text-gray-600 text-center sm:text-left">
+            We use cookies to measure site performance and improve your experience. By accepting, you consent to analytics and advertising cookies.
+        </p>
+        <div class="flex gap-2 shrink-0">
+            <button id="cookie-reject" class="btn btn-ghost btn-sm text-gray-600 border border-gray-300">Reject</button>
+            <button id="cookie-accept" class="btn btn-brand btn-sm">Accept</button>
+        </div>
+    </div>
+</div>
+<script>
+    (function() {
+        var STORAGE_KEY = 'cookie_consent';
+        var COUNTRY_KEY = 'cookie_consent_country';
+        // EEA (EU 27 + Iceland, Liechtenstein, Norway) + UK
+        var CONSENT_REQUIRED = [
+            'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+            'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+            'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+            'IS', 'LI', 'NO',
+            'GB'
+        ];
+
+        var SHOWN_KEY = 'cookie_banner_shown_tracked';
+        var bannerCountry = null;
+
+        // Accept-rate tracking. Sent instantly (not batched) because Reject
+        // opts PostHog out right after, which would drop a queued event.
+        function track(eventName) {
+            if (typeof posthog === 'undefined' || typeof posthog.capture !== 'function') return;
+            posthog.capture(eventName, {
+                consent_country: bannerCountry,
+                consent_language: 'en'
+            }, { send_instantly: true });
+        }
+
+        function updateConsent(granted) {
+            var state = granted ? 'granted' : 'denied';
+            gtag('consent', 'update', {
+                'ad_storage': state,
+                'ad_user_data': state,
+                'ad_personalization': state,
+                'analytics_storage': state
+            });
+            // PostHog is opted in by default. Only call opt_out for EEA
+            // users who explicitly reject — early events have already
+            // fired by the time this runs, but at least no new ones do.
+            if (!granted && typeof posthog !== 'undefined' && typeof posthog.opt_out_capturing === 'function') {
+                posthog.opt_out_capturing();
+            }
+        }
+
+        function showBanner(countryCode) {
+            bannerCountry = countryCode;
+            document.getElementById('cookie-consent-banner').classList.remove('hidden');
+            // The banner reappears on every page until a choice is made;
+            // count it once per browser session.
+            try {
+                if (sessionStorage.getItem(SHOWN_KEY)) return;
+                sessionStorage.setItem(SHOWN_KEY, '1');
+            } catch (e) {}
+            track('cookie_banner_shown');
+        }
+
+        function hideBanner() {
+            document.getElementById('cookie-consent-banner').classList.add('hidden');
+        }
+
+        function handleConsentFlow(countryCode) {
+            // Only require consent for EEA + UK users
+            if (CONSENT_REQUIRED.indexOf(countryCode) === -1) {
+                updateConsent(true);
+                return;
+            }
+
+            // EEA/UK: check for saved preference
+            var saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'granted') {
+                updateConsent(true);
+            } else if (saved === 'denied') {
+                // consent stays denied (defaults already set)
+            } else {
+                showBanner(countryCode);
+            }
+        }
+
+        // Check for cached country first
+        var cachedCountry = localStorage.getItem(COUNTRY_KEY);
+        if (cachedCountry) {
+            handleConsentFlow(cachedCountry);
+        } else {
+            // Fetch geolocation, then decide
+            fetch('/geolocation/')
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    var code = (data.country_code || 'US').toUpperCase();
+                    localStorage.setItem(COUNTRY_KEY, code);
+                    handleConsentFlow(code);
+                })
+                .catch(function() {
+                    // On error, assume US (no banner)
+                    localStorage.setItem(COUNTRY_KEY, 'US');
+                    updateConsent(true);
+                });
+        }
+
+        document.getElementById('cookie-accept').addEventListener('click', function() {
+            localStorage.setItem(STORAGE_KEY, 'granted');
+            track('cookie_consent_accepted');
+            updateConsent(true);
+            hideBanner();
+        });
+
+        document.getElementById('cookie-reject').addEventListener('click', function() {
+            localStorage.setItem(STORAGE_KEY, 'denied');
+            track('cookie_consent_rejected');
+            updateConsent(false);
+            hideBanner();
+        });
+    })();
+</script>
+
+    
+    
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"76ed305c36cf4456a4d40d6ec65c4356","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

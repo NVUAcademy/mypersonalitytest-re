@@ -1,0 +1,2184 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-brand="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPersonalityTest.org - Discover Who You Truly Are</title>
+    
+    <link rel="canonical" href="https://mypersonalitytest.org/quiz/">
+    
+    <link href="/static/css/output.ebb448e8c974.css" rel="stylesheet">
+    
+    <link href="/static/css/themes.dc8d5fb0e04b.css" rel="stylesheet">
+    
+    
+    <link rel="preload" href="/static/fontawesome/webfonts/fa-solid-900.1733cd69c1ac.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/fontawesome/css/fa-subset.d9083cea7c63.css">
+
+    
+
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon/favicon.b4ba589fdfd8.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon/apple-touch-icon.04d4c48ebd1a.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon/favicon-32x32.8a97856350de.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon/favicon-16x16.0977c18832f4.png">
+    <link rel="manifest" href="/static/favicon/site.053100cb84a5.webmanifest">
+    
+
+    <style>
+        /* Brand tokens — defaults reproduce the original look exactly.
+           Per-company "vibe" presets override these in css/themes.css,
+           scoped by <html data-brand="...">. */
+        :root {
+            --brand: #10b981;
+            --brand-hover: #059669;
+            --hero-from: #fef3e2;
+            --hero-via: #fed7aa;
+            --hero-to: #fdba74;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-via) 50%, var(--hero-to) 100%);
+        }
+        .brand-green {
+            color: var(--brand);
+        }
+        .bg-brand-green {
+            background-color: var(--brand);
+        }
+        .btn-brand {
+            background-color: var(--brand);
+            border-color: var(--brand);
+            color: white;
+        }
+        .btn-brand:hover {
+            background-color: var(--brand-hover);
+            border-color: var(--brand-hover);
+        }
+        .btn-outline.btn-brand {
+            background-color: transparent;
+            border-color: var(--brand);
+            color: var(--brand);
+        }
+        .btn-outline.btn-brand:hover {
+            background-color: var(--brand);
+            border-color: var(--brand);
+            color: white;
+        }
+        .stats-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .stats-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .stats-number {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .testimonial-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: var(--brand) #f1f5f9;
+        }
+        .testimonial-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-thumb {
+            background: var(--brand);
+            border-radius: 4px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-hover);
+        }
+        .testimonial-container {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            padding-bottom: 1rem;
+        }
+        .testimonial-card {
+            min-width: 350px;
+            max-width: 350px;
+            flex-shrink: 0;
+        }
+        @media (max-width: 640px) {
+            .testimonial-card {
+                min-width: 280px;
+                max-width: 280px;
+            }
+        }
+        .trustpilot-star {
+            color: #00b67a;
+        }
+        .scroll-indicator {
+            animation: bounce-horizontal 2s infinite;
+        }
+        @keyframes bounce-horizontal {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(0);
+            }
+            40% {
+                transform: translateX(10px);
+            }
+            60% {
+                transform: translateX(5px);
+            }
+        }
+        .fade-edge {
+            position: relative;
+        }
+        .fade-edge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(to left, #f9fafb, transparent);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            max-height: 300px;
+        }
+
+        .hamburger {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active .line1 {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        .hamburger.active .line2 {
+            opacity: 0;
+        }
+        .hamburger.active .line3 {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #374151;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .cta-section {
+            transition: all 0.3s ease;
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hidden-section {
+            display: none;
+        }
+    </style>
+
+    
+    <style>
+        html, body {
+            overscroll-behavior: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .header-container {
+            background-color: white;
+            padding: 16px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ── Top progress bar (one thin green strip, monotonically advancing) ── */
+        /* z-index 30 sits below loading-screen / interstitial overlays (50)
+           and popups (100) so those still cover the strip cleanly. */
+        .v2-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: #e0e0e0;
+            z-index: 30;
+        }
+        
+        .v2-progress-bar > #progress-fill {
+            height: 100%;
+            background-color: var(--quiz-accent, #4caf50);
+            transition: width 0.35s ease;
+            width: 0%;
+        }
+
+        /* ── Question area ── */
+        .v2-quiz-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 60px 20px 60px;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top: 32px;
+        }
+
+        @media (max-width: 639px) {
+            .v2-quiz-wrapper {
+                justify-content: center;
+                padding-top: 0;
+            }
+        }
+
+        .question-container {
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.5;
+            margin-bottom: 36px;
+        }
+
+        @media (min-width: 640px) {
+            .question-text {
+                font-size: 26px;
+                margin-bottom: 44px;
+            }
+        }
+
+        /* ── Answer option bars ── */
+        .v2-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .v2-option-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+            color: #374151;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (min-width: 640px) {
+            .v2-option-bar {
+                padding: 15px 24px;
+                font-size: 15px;
+            }
+        }
+
+        .v2-option-bar:hover {
+            transform: scale(1.02);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .v2-option-bar:active {
+            transform: scale(0.98);
+        }
+
+        .v2-option-bar.selected {
+            border-color: #333;
+            transform: scale(1.03);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+        }
+
+        .v2-option-bar.strongly-agree  { background-color: #c8e6c9; }
+        .v2-option-bar.agree           { background-color: #dcedc8; }
+        .v2-option-bar.neutral         { background-color: #f5f5f5; }
+        .v2-option-bar.disagree        { background-color: #ffe0b2; }
+        .v2-option-bar.strongly-disagree { background-color: #ffcdd2; }
+
+
+        /* ── Loading screen ── */
+        .loading-screen-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #f9fafb;
+            z-index: 50;
+            overscroll-behavior: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .loading-screen-container.loading-hidden {
+            display: none !important;
+        }
+
+        .loading-screen-container.loading-visible {
+            display: flex !important;
+        }
+
+        .loading-center {
+            text-align: center;
+            background: white;
+            padding: 30px 24px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 480px) {
+            .loading-center {
+                padding: 40px 30px;
+                max-width: 550px;
+            }
+        }
+
+        .loading-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--quiz-accent, #4caf50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            animation: pulse-icon 2s infinite;
+        }
+
+        @media (min-width: 480px) {
+            .loading-icon {
+                width: 60px;
+                height: 60px;
+                margin: 0 auto 30px;
+            }
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .loading-lines {
+            margin: 25px 0;
+        }
+
+        .loading-line {
+            height: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin: 10px 0;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .loading-line:nth-child(1) { width: 80%; animation-delay: 0s; }
+        .loading-line:nth-child(2) { width: 60%; animation-delay: 0.2s; }
+        .loading-line:nth-child(3) { width: 90%; animation-delay: 0.4s; }
+        .loading-line:nth-child(4) { width: 70%; animation-delay: 0.6s; }
+
+        @keyframes shimmer {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .analysis-progress {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 35px 0 25px 0;
+        }
+
+        .analysis-progress-fill {
+            height: 100%;
+            background-color: var(--quiz-accent, #4caf50);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .category-fade {
+            transition: opacity 0.5s ease-in-out;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* ── Interstitial ── */
+        .interstitial-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #f9fafb;
+            z-index: 50;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overscroll-behavior: none;
+        }
+
+        .interstitial-screen.show {
+            display: flex;
+        }
+
+        .interstitial-content {
+            text-align: center;
+            background: white;
+            padding: 50px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            max-width: 480px;
+            width: 100%;
+            border: 1px solid #e0e0e0;
+        }
+
+        .interstitial-illustration {
+            width: 200px;
+            height: 160px;
+            object-fit: contain;
+            margin: 0 auto 25px;
+        }
+
+        .interstitial-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .interstitial-percentage {
+            font-weight: bold;
+        }
+
+        .interstitial-description {
+            font-size: 16px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        .interstitial-button {
+            background-color: var(--quiz-accent, #4caf50);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 14px 50px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .interstitial-button:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .interstitial-button:active {
+            transform: translateY(0);
+        }
+
+        @media (min-width: 480px) {
+            .interstitial-content {
+                padding: 60px 40px;
+                max-width: 520px;
+            }
+
+            .interstitial-illustration {
+                width: 240px;
+                height: 180px;
+                margin: 0 auto 30px;
+            }
+
+            .interstitial-title {
+                font-size: 26px;
+            }
+
+            .interstitial-description {
+                font-size: 17px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .interstitial-content {
+                padding: 55px 45px;
+                max-width: 540px;
+            }
+
+            .interstitial-illustration {
+                width: 320px;
+                height: 320px;
+            }
+
+            .interstitial-title {
+                font-size: 28px;
+            }
+
+            .interstitial-description {
+                font-size: 18px;
+            }
+        }
+
+        /* ── Popup overlays ── */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .popup-overlay.show {
+            display: flex;
+        }
+
+        .popup-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px 24px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            animation: popupAppear 0.3s ease-out;
+        }
+
+        @keyframes popupAppear {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .popup-question {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        @media (min-width: 768px) {
+            .popup-question {
+                font-size: 20px;
+            }
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+        @media (min-width: 480px) {
+            .popup-buttons {
+                flex-direction: row;
+            }
+        }
+
+        .popup-btn {
+            flex: 1;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .warning-popup-content {
+            background-color: white;
+            border-radius: 16px;
+            padding: 40px 32px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            animation: popupAppear 0.3s ease-out;
+        }
+
+        .warning-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--quiz-accent, #4caf50);
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .warning-text {
+            font-size: 17px;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .warning-box {
+            background-color: #f3f4f6;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .warning-box-icon {
+            width: 40px;
+            height: 40px;
+            color: var(--quiz-accent, #4caf50);
+            flex-shrink: 0;
+        }
+
+        .warning-box-text {
+            font-size: 16px;
+            color: #4b5563;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        /* Hide reviews on mobile */
+        .reviews-section {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .reviews-section {
+                display: block;
+            }
+        }
+
+        /* ── Memory challenge styles ── */
+        .ch-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 999px;
+            background: var(--brand-soft, #ecfdf5);
+            color: var(--brand-hover);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border: 1px solid #a7f3d0;
+        }
+
+        .ch-memorize {
+            margin: 24px 0;
+        }
+
+        .ch-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .ch-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 52px;
+            height: 52px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: #f3f4f6;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .ch-items.words .ch-item {
+            min-width: 100px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .ch-pair {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 20px;
+            background: #f3f4f6;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .ch-pair-key { font-weight: 700; color: #1f2937; }
+        .ch-pair-arrow { color: #9ca3af; }
+        .ch-pair-val { font-weight: 600; color: var(--brand-hover); }
+
+        .ch-colors {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .ch-color {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ch-color-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .ch-color-label {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .ch-instruction {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+            padding: 24px;
+            background: #f3f4f6;
+            border-radius: 16px;
+            line-height: 1.5;
+        }
+
+        .ch-grid {
+            display: grid;
+            gap: 4px;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        .ch-cell {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: #e5e7eb;
+            transition: background 0.2s;
+        }
+
+        .ch-cell.on {
+            background: var(--brand);
+        }
+
+        .ch-color-cell {
+            width: 64px;
+            height: 48px;
+            border-radius: 8px;
+            border: 2px solid rgba(0,0,0,0.08);
+        }
+
+        @media (max-width: 480px) {
+            .ch-cell { width: 40px; height: 40px; }
+            .ch-color-cell { width: 52px; height: 40px; }
+            .ch-item { min-width: 44px; height: 44px; font-size: 20px; padding: 6px 12px; }
+            .ch-items.words .ch-item { min-width: 80px; font-size: 15px; }
+            .ch-color-circle { width: 40px; height: 40px; }
+            .ch-instruction { font-size: 17px; padding: 18px; }
+        }
+
+        .ch-timer {
+            margin-top: 28px;
+            text-align: center;
+        }
+
+        .ch-timer-text {
+            font-size: 28px;
+            font-weight: 700;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .ch-timer-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .ch-timer-bar-fill {
+            height: 100%;
+            background: var(--brand);
+            border-radius: 3px;
+            width: 100%;
+        }
+
+        .ch-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ch-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: #374151;
+            background: white;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .ch-option:hover {
+            border-color: #d1d5db;
+            transform: scale(1.02);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .ch-option.selected {
+            border-color: #9ca3af;
+            background: #f3f4f6;
+            color: #111827;
+            font-weight: 600;
+        }
+
+        .ch-grid-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .ch-grid-option {
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background: white;
+        }
+
+        .ch-grid-option:hover {
+            border-color: #d1d5db;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .ch-grid-option.selected {
+            border-color: #9ca3af;
+            background: #f3f4f6;
+        }
+
+        .ch-mini-grid {
+            display: grid;
+            gap: 2px;
+        }
+
+        .ch-mini-cell {
+            aspect-ratio: 1;
+            border-radius: 3px;
+            background: #e5e7eb;
+        }
+
+        .ch-mini-cell.on {
+            background: var(--brand);
+        }
+    </style>
+
+
+    <!-- Google Consent Mode v2 defaults — must load before GTM -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // EEA (EU 27 + Iceland, Liechtenstein, Norway) + UK
+    var __consentRequired = [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+        'IS', 'LI', 'NO',
+        'GB'
+    ];
+    var __cachedCountry = localStorage.getItem('cookie_consent_country');
+
+    // Only set denied defaults for EEA/UK users (or unknown first-time visitors)
+    if (!__cachedCountry || __consentRequired.indexOf(__cachedCountry) !== -1) {
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+    }
+</script>
+
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KKMLWBH7');</script>
+<!-- End Google Tag Manager -->
+
+    
+
+    
+
+</head>
+<body class="bg-white">
+    
+    <header class="bg-white py-4 shadow-sm relative z-10 header-container">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Main navbar -->
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    
+                    <i class="fas fa-lightbulb brand-green text-2xl"></i>
+                    <a href="/">
+                    <div class="flex flex-col">
+                        <span class="text-lg font-bold">MyPersonalityTest.org</span>
+                        <span class="text-xs text-gray-500 -mt-1">Science-Backed</span>
+                    </div>
+                    </a>
+                    
+                </div>
+
+                
+            </div>
+
+            <!-- Mobile menu -->
+            <div class="mobile-menu lg:hidden" id="mobileMenu">
+                <div class="pt-4 pb-2 space-y-3">
+                    <a href="/dashboard/support/" class="w-full btn btn-ghost text-gray-600 text-left justify-start">Support</a>
+                    <a href="/cdn-cgi/l/email-protection#790a0c0909160b0d391400091c0b0a16171815100d000d1c0a0d57160b1e" class="w-full btn btn-ghost text-gray-600 text-left justify-start">Email Us</a>
+                    <a href="/dashboard/profile/" class="w-full btn btn-brand text-left justify-start">My Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+
+    
+    <div class="v2-progress-bar">
+        <div id="progress-fill"></div>
+    </div>
+
+    <!-- Quiz question area -->
+    <div class="v2-quiz-wrapper" id="quiz-wrapper">
+        <div id="questions-container">
+            <!-- Single question rendered here by JS -->
+        </div>
+    </div>
+
+    <!-- Loading screen (same as v1) -->
+    <div id="loading-screen" class="loading-screen-container loading-hidden">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 flex items-center justify-center" style="min-height: 100vh;">
+            <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 md:p-10 w-full">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-3">
+                        Analyzing your <span id="analysis-type-text" class="text-success" style="transition: opacity 0.3s;">Personality Type...</span>
+                    </h2>
+                    <p class="text-gray-600 text-sm sm:text-base md:text-lg">Hang tight while our AI analyzes your response patterns across major personality dimensions...</p>
+                </div>
+
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs sm:text-sm text-gray-500"></span>
+                        <span id="main-progress-text" class="text-xs sm:text-sm font-semibold text-gray-700">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3 sm:h-4 overflow-hidden">
+                        <div id="main-progress-fill" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--quiz-accent, #4caf50);"></div>
+                    </div>
+                </div>
+
+                <div id="analysis-checklist" class="space-y-3 sm:space-y-4 mb-6">
+                    <div class="flex items-center gap-3" data-step="0">
+                        <div class="checklist-circle w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-gray-300 flex items-center justify-center flex-shrink-0">
+                            <svg class="checklist-check hidden w-3 h-3 sm:w-4 sm:h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <span class="checklist-text text-sm sm:text-base md:text-lg text-gray-400">Growth & Evolution Analysis</span>
+                    </div>
+                    <div class="flex items-center gap-3" data-step="1">
+                        <div class="checklist-circle w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-gray-300 flex items-center justify-center flex-shrink-0">
+                            <svg class="checklist-check hidden w-3 h-3 sm:w-4 sm:h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <span class="checklist-text text-sm sm:text-base md:text-lg text-gray-400">Interaction Dynamics Inspection</span>
+                    </div>
+                    <div class="flex items-center gap-3" data-step="2">
+                        <div class="checklist-circle w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-gray-300 flex items-center justify-center flex-shrink-0">
+                            <svg class="checklist-check hidden w-3 h-3 sm:w-4 sm:h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <span class="checklist-text text-sm sm:text-base md:text-lg text-gray-400">Examining how you relate to others</span>
+                    </div>
+                    <div class="flex items-center gap-3" data-step="3">
+                        <div class="checklist-circle w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-gray-300 flex items-center justify-center flex-shrink-0">
+                            <svg class="checklist-check hidden w-3 h-3 sm:w-4 sm:h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <span class="checklist-text text-sm sm:text-base md:text-lg text-gray-400">Patterns Breakdown</span>
+                    </div>
+                </div>
+
+                
+                <div id="reviews-section" class="hidden md:block mt-8 pt-8 border-t border-gray-200">
+                    
+                    <div class="text-center mb-4">
+                        <div class="flex items-center justify-center gap-1 mb-2">
+                            <span class="text-lg sm:text-xl font-bold text-gray-800">Excellent</span>
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="text-gray-600 text-xs sm:text-sm"><strong>4.9</strong> based on <strong>8,247</strong> reviews</p>
+                    </div>
+
+                    <div class="flex gap-4 overflow-x-auto pb-4" style="scrollbar-width: thin;">
+                        <div class="flex-shrink-0 bg-white border border-gray-200 rounded-lg p-4 w-64">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold">S</div>
+                                <div>
+                                    <div class="font-semibold text-gray-800 text-sm">Sarah M. 🇺🇸</div>
+                                    <div class="flex items-center gap-1 text-xs text-gray-500">
+                                        <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                        Verified Customer
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-0.5 mb-2">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-2">honestly didn't expect much but this was actually super insightful. the results made so much sense and...</p>
+                            <p class="text-gray-400 text-xs">New York, United States, 3 hours ago</p>
+                        </div>
+
+                        <div class="flex-shrink-0 bg-white border border-gray-200 rounded-lg p-4 w-64">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-semibold">D</div>
+                                <div>
+                                    <div class="font-semibold text-gray-800 text-sm">Daniel J. 🇺🇸</div>
+                                    <div class="flex items-center gap-1 text-xs text-gray-500">
+                                        <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                        Verified Customer
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-0.5 mb-2">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-2">Thorough analysis that makes sense. Really helped me understand my strengths and areas for growth.</p>
+                            <p class="text-gray-400 text-xs">Los Angeles, United States, 3 days ago</p>
+                        </div>
+
+                        <div class="flex-shrink-0 bg-white border border-gray-200 rounded-lg p-4 w-64">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-semibold">M</div>
+                                <div>
+                                    <div class="font-semibold text-gray-800 text-sm">Marcus T. 🇺🇸</div>
+                                    <div class="flex items-center gap-1 text-xs text-gray-500">
+                                        <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                        Verified Customer
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-0.5 mb-2">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-2">The depth of analysis is impressive. Really helped me understand my strengths and areas for growth.</p>
+                            <p class="text-gray-400 text-xs">Chicago, United States, 1 day ago</p>
+                        </div>
+
+                        <div class="flex-shrink-0 bg-white border border-gray-200 rounded-lg p-4 w-64">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white font-semibold">L</div>
+                                <div>
+                                    <div class="font-semibold text-gray-800 text-sm">Lisa N. 🇺🇸</div>
+                                    <div class="flex items-center gap-1 text-xs text-gray-500">
+                                        <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                        Verified Customer
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-0.5 mb-2">
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-2">The depth of analysis is impressive. Really helped me understand my strengths and areas for growth.</p>
+                            <p class="text-gray-400 text-xs">Houston, United States, 1 day ago</p>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Popup overlays (same as v1) -->
+    <div id="popup-overlay-1" class="popup-overlay">
+        <div class="popup-card">
+            <div class="popup-question">If you could improve just ONE area of your life right now, what would it be?</div>
+            <div class="flex flex-col gap-3 w-full">
+                <button class="btn btn-success text-white btn-block h-auto min-h-14 py-3 whitespace-normal" onclick="handlePopupResponse(1, 'Stress')">Reduce stress / feel calmer</button>
+                <button class="btn btn-success text-white btn-block h-auto min-h-14 py-3 whitespace-normal" onclick="handlePopupResponse(1, 'Motivation')">Improve motivation & reduce procrastination</button>
+                <button class="btn btn-success text-white btn-block h-auto min-h-14 py-3 whitespace-normal" onclick="handlePopupResponse(1, 'Career')">Accelerate career / money</button>
+                <button class="btn btn-success text-white btn-block h-auto min-h-14 py-3 whitespace-normal" onclick="handlePopupResponse(1, 'Relationships')">Improve relationships</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="popup-overlay-2" class="popup-overlay">
+        <div class="popup-card">
+            <div class="popup-question">Do you find yourself reflecting on your responses?</div>
+            <div class="popup-buttons">
+                <button class="btn btn-success flex-1 text-white" onclick="handlePopupResponse(2, 'No')">No</button>
+                <button class="btn btn-success flex-1 text-white" onclick="handlePopupResponse(2, 'Yes')">Yes</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="popup-overlay-3" class="popup-overlay">
+        <div class="warning-popup-content">
+            <h2 class="warning-title">WARNING</h2>
+            <p class="warning-text">Your results may surprise you. Personality report reveals hidden strengths and growth areas — a powerful tool for unlocking your potential.</p>
+            <div class="warning-box">
+                <svg class="warning-box-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                </svg>
+                <p class="warning-box-text">Your results remain confidential and personally yours.</p>
+            </div>
+            <button onclick="handlePopupResponse(3, 'understand')" class="btn btn-success w-full text-white">
+                I UNDERSTAND
+            </button>
+        </div>
+    </div>
+
+    
+
+    <div id="interstitial-screen" class="interstitial-screen">
+        <div class="interstitial-content">
+            <img id="interstitial-illustration" class="interstitial-illustration" src="https://placehold.co/280x280" alt="Illustration">
+            <h2 id="interstitial-title" class="interstitial-title"></h2>
+            <p id="interstitial-description" class="interstitial-description"></p>
+            <button id="interstitial-button" class="btn btn-success w-full sm:btn-wide text-white">Continue</button>
+        </div>
+    </div>
+
+    <!-- Hidden form for POST submission -->
+    <form id="answers-form" method="POST" action="" style="display: none;">
+        <input type="hidden" name="csrfmiddlewaretoken" value="d4VZE5meF8Y92ThgqxpHLZVtL6ZeGpGCtFPFjoULjIact7Li5RsAtOwRKCITpC9x">
+        
+        <input type="hidden" name="quiz_type" value="default">
+        <input type="hidden" name="answers" id="answers-input">
+        <input type="hidden" name="email" id="email-input">
+        <input type="hidden" name="improvement_area" id="improvement-area-input">
+        <input type="hidden" name="career_work_situation" id="career-work-situation-input">
+        <input type="hidden" name="career_work_feeling" id="career-work-feeling-input">
+        <input type="hidden" name="career_change_priority" id="career-change-priority-input">
+        <input type="hidden" name="career_change_timing" id="career-change-timing-input">
+    </form>
+
+
+
+    
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/javascript">
+    // Prevent accidental page navigation
+    let hasUnsavedChanges = true;
+
+    window.addEventListener('beforeunload', (event) => {
+        if (hasUnsavedChanges) {
+            event.preventDefault();
+            event.returnValue = '';
+            return '';
+        }
+    });
+</script>
+
+<script>
+    // ── Data from Django ──
+    const testQuestions = {"step1": [{"id": "1", "text": "I often worry about things, even small ones."}, {"id": "2", "text": "I make new friends without much effort."}, {"id": "3", "text": "My imagination is rich and vivid."}, {"id": "4", "text": "I generally trust people to do the right thing."}, {"id": "5", "text": "I complete tasks effectively and on time."}], "step2": [{"id": "6", "text": "I lose my temper easily."}, {"id": "7", "text": "I enjoy attending big social gatherings."}, {"id": "8", "text": "I care deeply about art and creativity."}, {"id": "9", "text": "I take advantage of others to get what I want."}, {"id": "10", "text": "I like my surroundings neat and organized."}], "step3": [{"id": "11", "text": "I often feel down or blue."}, {"id": "12", "text": "I naturally step into leadership roles."}, {"id": "13", "text": "I feel my emotions very strongly."}, {"id": "14", "text": "I genuinely enjoy helping other people."}, {"id": "15", "text": "I stick to my promises."}], "step4": [{"id": "16", "text": "I struggle to initiate conversations with new people."}, {"id": "17", "text": "I keep myself busy most of the time."}, {"id": "18", "text": "I get bored doing the same thing repeatedly."}, {"id": "19", "text": "I enjoy arguments and conflict."}, {"id": "20", "text": "I put a lot of effort into my work."}], "step5": [{"id": "21", "text": "I sometimes indulge in unhealthy behaviors."}, {"id": "22", "text": "I seek out thrilling or exciting situations."}, {"id": "23", "text": "I enjoy reading complex or intellectual material."}, {"id": "24", "text": "I often think I'm more capable than others."}, {"id": "25", "text": "I plan ahead and am usually ready for anything."}], "step6": [{"id": "26", "text": "I get overwhelmed easily."}, {"id": "27", "text": "I\u2019m often in a joyful or cheerful mood."}, {"id": "28", "text": "I lean toward liberal political views."}, {"id": "29", "text": "I feel compassion for people who are struggling."}, {"id": "30", "text": "I act on impulse without thinking through consequences."}], "step7": [{"id": "31", "text": "I often expect the worst in situations."}, {"id": "91", "text": "I feel at ease in social situations."}, {"id": "33", "text": "I have elaborate and imaginative daydreams."}, {"id": "34", "text": "I believe most people are well-intentioned."}, {"id": "35", "text": "I\u2019m good at what I set out to do."}], "step8": [{"id": "36", "text": "I get annoyed over small things."}, {"id": "37", "text": "I\u2019m very talkative at social gatherings."}, {"id": "38", "text": "I notice beauty in ordinary or overlooked things."}, {"id": "39", "text": "I\u2019ll cheat if it helps me get ahead."}, {"id": "40", "text": "I tend to leave things lying around."}], "step9": [{"id": "41", "text": "I sometimes feel ashamed or dislike who I am."}, {"id": "42", "text": "I often try to take the lead in group settings."}, {"id": "43", "text": "I can easily feel what others are feeling."}, {"id": "44", "text": "I care deeply about the well-being of others."}, {"id": "45", "text": "I\u2019m honest, even when it\u2019s inconvenient."}], "step10": [{"id": "46", "text": "I don\u2019t like being the center of attention."}, {"id": "47", "text": "I\u2019m constantly doing something or staying active."}, {"id": "48", "text": "I prefer familiar routines over new experiences."}, {"id": "49", "text": "I raise my voice when I\u2019m upset."}, {"id": "50", "text": "I often go above and beyond what\u2019s expected of me."}], "step11": [{"id": "51", "text": "I resist overindulging, even when tempted."}, {"id": "52", "text": "I actively seek out adventurous experiences."}, {"id": "53", "text": "I avoid deep or philosophical discussions."}, {"id": "54", "text": "I see myself as superior to most people."}, {"id": "55", "text": "I usually follow through on what I start."}], "step12": [{"id": "56", "text": "I get overwhelmed when too much happens at once."}, {"id": "57", "text": "I know how to have a good time."}, {"id": "58", "text": "I don\u2019t believe in absolute right or wrong."}, {"id": "59", "text": "I feel deeply for those who are struggling."}, {"id": "60", "text": "I act impulsively without thinking things through."}], "step13": [{"id": "61", "text": "I\u2019m scared of many things."}, {"id": "62", "text": "I avoid interacting with people."}, {"id": "63", "text": "I spend time lost in vivid daydreams."}, {"id": "64", "text": "I tend to believe what people tell me."}, {"id": "65", "text": "I handle work and responsibilities efficiently."}], "step14": [{"id": "66", "text": "I have a short fuse and get angry quickly."}, {"id": "67", "text": "I prefer spending time alone."}, {"id": "68", "text": "Poetry doesn\u2019t appeal to me."}, {"id": "69", "text": "I use people to get what I want."}, {"id": "70", "text": "I don\u2019t clean up after myself."}], "step15": [{"id": "71", "text": "I frequently feel low or depressed."}, {"id": "72", "text": "I naturally take charge in group situations."}, {"id": "73", "text": "I\u2019m not always aware of how I feel emotionally."}, {"id": "74", "text": "I don\u2019t care much about how others feel."}, {"id": "75", "text": "I break the rules if it benefits me."}], "step16": [{"id": "76", "text": "I feel at ease only around close friends."}, {"id": "77", "text": "I keep myself occupied with hobbies or tasks."}, {"id": "78", "text": "I dislike having to adapt to new situations."}, {"id": "79", "text": "I insult others when I\u2019m annoyed."}, {"id": "80", "text": "I do just enough to meet the minimum requirements."}], "step17": [{"id": "81", "text": "I can easily say no to temptations."}, {"id": "82", "text": "I enjoy doing risky and reckless things."}, {"id": "83", "text": "I struggle to understand complex or abstract concepts."}, {"id": "84", "text": "I think very highly of myself."}, {"id": "85", "text": "I often waste time instead of being productive."}], "step18": [{"id": "86", "text": "I sometimes feel incapable of handling life's demands."}, {"id": "87", "text": "I have a deep love for life."}, {"id": "88", "text": "I usually support conservative political candidates."}, {"id": "89", "text": "I\u2019m not interested in other people\u2019s issues."}, {"id": "90", "text": "I act before fully considering the consequences."}], "step19": [{"id": "32", "text": "I get easily stressed in challenging situations."}, {"id": "92", "text": "I prefer to keep people at arm\u2019s length."}, {"id": "93", "text": "I often get lost in deep thought."}, {"id": "94", "text": "I generally distrust other people."}, {"id": "95", "text": "I\u2019m effective at accomplishing tasks."}], "step20": [{"id": "96", "text": "I don\u2019t get annoyed easily."}, {"id": "97", "text": "I stay away from large crowds."}, {"id": "98", "text": "I don\u2019t enjoy visiting art museums."}, {"id": "99", "text": "I intentionally interfere with others\u2019 goals."}, {"id": "100", "text": "I leave my personal belongings scattered around."}], "step21": [{"id": "101", "text": "I feel confident and at ease with who I am."}, {"id": "102", "text": "I prefer to let others take the lead."}, {"id": "103", "text": "I find it hard to relate to emotionally expressive people."}, {"id": "104", "text": "I don\u2019t make time for helping others."}, {"id": "105", "text": "I break promises when it's convenient."}], "step22": [{"id": "106", "text": "I stay calm in awkward or tense social situations."}, {"id": "107", "text": "I prefer relaxing over working hard."}, {"id": "108", "text": "I stick to traditional or familiar ways of doing things."}, {"id": "109", "text": "I retaliate when someone wrongs me."}, {"id": "110", "text": "I put minimal effort into tasks or responsibilities."}], "step23": [{"id": "111", "text": "I\u2019m good at controlling urges and impulses."}, {"id": "112", "text": "I behave recklessly for fun."}, {"id": "113", "text": "I\u2019m not drawn to abstract or theoretical ideas."}, {"id": "114", "text": "I brag about how good or moral I am."}, {"id": "115", "text": "I have trouble getting started on tasks."}], "step24": [{"id": "116", "text": "I remain composed even under pressure."}, {"id": "117", "text": "I usually focus on the positives in life."}, {"id": "118", "text": "I believe in strict law enforcement and punishment."}, {"id": "119", "text": "I try not to think about people in need."}, {"id": "120", "text": "I often act impulsively without thinking ahead."}]};
+
+    
+    const interstitialMessages = [
+        {
+            image: "/static/img/quiz/card1.236b36849c4b.svg",
+            title: "You Show Higher Emotional Insight Than <span class='interstitial-percentage text-success'>90%</span> of People!",
+            description: "You connect at depths others never reach, building unbreakable bonds through your rare ability to understand what's unspoken."
+        },
+        {
+            image: "/static/img/quiz/card2.fe19a8a3172c.svg",
+            title: "Exceptional Problem Solver — Among the top <span class='interstitial-percentage text-success'>17%</span> in <span id='user-country-flag'></span>",
+            description: "You have a remarkable ability to see connections others miss. This rare talent puts you ahead of 83% of people in analytical thinking."
+        },
+        {
+            image: "/static/img/quiz/card3.2598ff651c86.svg",
+            title: "Top <span class='interstitial-percentage text-success'>7%</span> in Self-Reflection & Deep Thinking!",
+            description: "You see what others miss. This unique ability helps you make sense of complex situations others find confusing."
+        }
+    ];
+
+
+    // ── Flatten all questions into a single array ──
+    const allQuestions = [];
+    const stepKeys = Object.keys(testQuestions).sort((a, b) => {
+        const numA = parseInt(a.replace('step', ''));
+        const numB = parseInt(b.replace('step', ''));
+        return numA - numB;
+    });
+    stepKeys.forEach(stepKey => {
+        testQuestions[stepKey].forEach(q => allQuestions.push(q));
+    });
+
+    // ── Build unified item list with challenges interleaved ──
+    const memoryChallenges = [];
+    const LIKERT_STEP = 5;           // insert challenges every 5 Likert questions
+    const CHALLENGES_PER_STEP = 2;   // 2 challenges after each block of 5
+    const items = [];  // [{type:'likert', id, text}, {type:'challenge', challengeIdx}]
+    let chIdx = 0;
+
+    for (let i = 0; i < allQuestions.length; i++) {
+        items.push({ type: 'likert', id: allQuestions[i].id, text: allQuestions[i].text });
+        // After every 5 Likert questions, insert challenges (if available)
+        if ((i + 1) % LIKERT_STEP === 0 && chIdx < memoryChallenges.length) {
+            for (let c = 0; c < CHALLENGES_PER_STEP && chIdx < memoryChallenges.length; c++) {
+                items.push({ type: 'challenge', challengeIdx: chIdx++ });
+            }
+        }
+    }
+    // Append any remaining challenges
+    while (chIdx < memoryChallenges.length) {
+        items.push({ type: 'challenge', challengeIdx: chIdx++ });
+    }
+
+    const totalQuestions = items.length;
+    let currentQuestionIndex = 0;
+    let answers = new Array(totalQuestions).fill(null); // null = unanswered, 1-5 = value
+
+    // Interstitial positions: evenly distributed based on total question count
+    const totalInterstitials = interstitialMessages.length;
+    const interstitialPositions = [];
+    for (let i = 1; i <= totalInterstitials; i++) {
+        interstitialPositions.push(Math.floor(totalQuestions * i / (totalInterstitials + 1)));
+    }
+
+    // ── DOM refs ──
+    const container = document.getElementById('questions-container');
+    const quizWrapper = document.getElementById('quiz-wrapper');
+    const progressFillEl = document.getElementById('progress-fill');
+
+    // ── Update top progress bar ──
+    function updateProgressBar() {
+        if (typeof totalQuestions === 'undefined' || totalQuestions <= 0) return;
+        const idx = (typeof currentQuestionIndex === 'number') ? currentQuestionIndex : 0;
+        const pct = Math.min(100, ((idx + 1) / totalQuestions) * 100);
+        progressFillEl.style.width = pct + '%';
+        
+        // VPN lookup in the background so checkout already has the answer (quiz/vpn_check.py).
+        if (pct >= 90 && !window.vpnCheckSent) {
+            window.vpnCheckSent = true;
+            fetch('/vpn-check/', {method: 'POST', keepalive: true}).catch(() => {});
+        }
+        
+    }
+
+    // ── Geolocation ──
+    async function getUserCountry() {
+        try {
+            const response = await fetch('/geolocation/');
+            const data = await response.json();
+            const countryCode = data.country_code ? data.country_code.toLowerCase() : '';
+            if (countryCode) {
+                return countryCode.toUpperCase().replace(/./g, char =>
+                    String.fromCodePoint(127397 + char.charCodeAt())
+                );
+            }
+            return '';
+        } catch (error) {
+            console.error('Failed to get user country:', error);
+            return '';
+        }
+    }
+
+    getUserCountry();
+
+    // ── Render current question ──
+    let challengeTimerActive = false;
+    let challengeTimerId = null;
+
+    function renderQuestion() {
+        // If this is a memory challenge, render challenge UI instead
+        const currentItem = items[currentQuestionIndex];
+        if (currentItem.type === 'challenge') {
+            renderChallenge(currentItem.challengeIdx);
+            updateUI();
+            return;
+        }
+
+        const q = currentItem.text;
+        const savedAnswer = answers[currentQuestionIndex];
+
+        const options = [
+            { value: 5, label: "Strongly Agree",    cls: 'strongly-agree' },
+            { value: 4, label: "Agree",             cls: 'agree' },
+            { value: 3, label: "Neutral",           cls: 'neutral' },
+            { value: 2, label: "Disagree",          cls: 'disagree' },
+            { value: 1, label: "Strongly Disagree", cls: 'strongly-disagree' },
+        ];
+
+        container.innerHTML = `
+            <div class="question-container">
+                <div class="question-text">${escapeHtml(q)}</div>
+                <div class="v2-options">
+                    ${options.map(o => `
+                        <div class="v2-option-bar ${o.cls}${savedAnswer === o.value ? ' selected' : ''}"
+                             data-value="${o.value}"
+                             onclick="selectAnswer(${o.value})">
+                            ${o.label}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        lockAnswersBriefly();
+
+        updateUI();
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function updateUI() {
+        updateProgressBar();
+    }
+
+    // ── Answer selection ──
+    function selectAnswer(value) {
+        if (Date.now() < answersLockedUntil) return;
+        answers[currentQuestionIndex] = value;
+
+        // Visual feedback
+        const bars = container.querySelectorAll('.v2-option-bar');
+        bars.forEach(bar => {
+            bar.classList.toggle('selected', parseInt(bar.dataset.value) === value);
+        });
+
+        // Auto-advance after brief delay
+        scheduleAdvance(goForward);
+    }
+
+    // Each answer advances the quiz once, 250 ms after the tap. Further taps
+    // inside that window still update the answer on screen (a corrected
+    // mis-tap) but must not queue another advance: every extra advance skipped
+    // a question the user never got to answer, and on the last question
+    // started the loading screen, or submitted the form, a second time.
+    let advancePending = false;
+    function scheduleAdvance(advance) {
+        if (advancePending) return;
+        advancePending = true;
+        setTimeout(() => {
+            advancePending = false;
+            advance();
+        }, 250);
+    }
+
+    // The next question's options appear exactly where the last ones were, so
+    // the second tap of a slow double-tap (one that lands just after the
+    // advance) would answer a question nobody has read yet. Taps are ignored
+    // for a moment after a question appears; far shorter than it takes to
+    // read one.
+    const ANSWER_LOCK_MS = 300;
+    let answersLockedUntil = 0;
+    function lockAnswersBriefly() {
+        answersLockedUntil = Date.now() + ANSWER_LOCK_MS;
+    }
+
+    // ── Navigation ──
+    function goForward() {
+        if (challengeTimerActive) return;
+        if (currentQuestionIndex < totalQuestions - 1) {
+            currentQuestionIndex++;
+            // Check for interstitial before rendering next question
+            checkInterstitialOrRender();
+        } else {
+            // All Likert questions answered.
+            
+            // Career flow: ask the 4 intake questions before loading/submit.
+            if (careerIntakeQuestions.length > 0) {
+                renderCareerIntake();
+                return;
+            }
+            showLoadingScreen();
+        }
+    }
+
+
+    function goBack() {
+        if (challengeTimerActive) return;
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            renderQuestion();
+        }
+    }
+
+    // ── Interstitials ──
+    function checkInterstitialOrRender() {
+        
+
+        // Interstitial triggers when arriving at a position (the question index matches)
+        const interstitialIndex = interstitialPositions.indexOf(currentQuestionIndex);
+
+        if (interstitialIndex !== -1) {
+            // The answered question is still in the page under the card. Keep
+            // it locked until the next question is rendered.
+            answersLockedUntil = Infinity;
+            showInterstitial(interstitialIndex);
+        } else {
+            renderQuestion();
+        }
+    }
+
+    async function showInterstitial(interstitialIndex) {
+        const message = interstitialMessages[interstitialIndex];
+
+        const preloader = new Image();
+        preloader.src = message.image;
+
+        document.getElementById('interstitial-illustration').src = message.image;
+
+        if (interstitialIndex === 1) {
+            const flag = await getUserCountry();
+            document.getElementById('interstitial-title').innerHTML = message.title.replace("<span id='user-country-flag'></span>", flag);
+        } else {
+            document.getElementById('interstitial-title').innerHTML = message.title;
+        }
+
+        document.getElementById('interstitial-description').textContent = message.description;
+        document.getElementById('interstitial-screen').classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('interstitial-button').addEventListener('click', function() {
+        document.getElementById('interstitial-screen').classList.remove('show');
+        document.body.style.overflow = 'auto';
+        renderQuestion();
+    });
+
+    // ── Loading screen ──
+    function showLoadingScreen() {
+        quizWrapper.style.display = 'none';
+        const headerEl = document.querySelector('.header-container');
+        if (headerEl) headerEl.style.display = 'none';
+
+        const loadingScreen = document.getElementById('loading-screen');
+        loadingScreen.classList.remove('loading-hidden');
+        loadingScreen.classList.add('loading-visible');
+        document.body.style.overflow = 'hidden';
+
+        startLoadingAnimation();
+    }
+
+    function startLoadingAnimation() {
+        const analysisTypes = [
+            "Personality Type...",
+            "Cognitive Style...",
+            "Behavioral Patterns...",
+            "Emotional Intelligence..."
+        ];
+
+        const checklistSteps = document.querySelectorAll('#analysis-checklist > div');
+        const mainProgressFill = document.getElementById('main-progress-fill');
+        const mainProgressText = document.getElementById('main-progress-text');
+        const analysisTypeText = document.getElementById('analysis-type-text');
+
+        let progress = 0;
+        let currentChecklistStep = 0;
+        let typeIndex = 0;
+        let popup1Shown = false;
+        let popup2Shown = true;
+        let popup3Shown = false;
+        let progressPaused = false;
+
+        const typeInterval = setInterval(() => {
+            if (!progressPaused) {
+                analysisTypeText.style.opacity = '0';
+                setTimeout(() => {
+                    typeIndex = (typeIndex + 1) % analysisTypes.length;
+                    analysisTypeText.textContent = analysisTypes[typeIndex];
+                    analysisTypeText.style.opacity = '1';
+                }, 300);
+            }
+        }, 2000);
+
+        const progressInterval = setInterval(() => {
+            if (!progressPaused) {
+                progress += 1;
+                mainProgressFill.style.width = `${progress}%`;
+                mainProgressText.textContent = `${progress}%`;
+
+                if (progress >= 30 && !popup1Shown) {
+                    popup1Shown = true;
+                    progressPaused = true;
+                    showPopup(1);
+                }
+
+                if (progress >= 70 && !popup2Shown) {
+                    popup2Shown = true;
+                    progressPaused = true;
+                    showPopup(2);
+                }
+
+                const stepThresholds = [25, 50, 75, 100];
+                if (currentChecklistStep < stepThresholds.length && progress >= stepThresholds[currentChecklistStep]) {
+                    const stepElement = checklistSteps[currentChecklistStep];
+                    const circle = stepElement.querySelector('.checklist-circle');
+                    const checkmark = stepElement.querySelector('.checklist-check');
+                    const text = stepElement.querySelector('.checklist-text');
+
+                    circle.style.borderColor = 'var(--quiz-accent, #4caf50)';
+                    circle.style.backgroundColor = 'var(--quiz-accent, #4caf50)';
+                    checkmark.classList.remove('hidden');
+                    text.classList.remove('text-gray-400');
+                    text.classList.add('text-gray-700');
+
+                    currentChecklistStep++;
+                }
+
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    clearInterval(typeInterval);
+
+                    if (!popup3Shown) {
+                        popup3Shown = true;
+                        progressPaused = true;
+                        setTimeout(() => {
+                            handlePopupResponse(3, null);
+                        }, 300);
+                    }
+                }
+            }
+        }, 80);
+
+        window.loadingProgressPaused = () => progressPaused;
+        window.resumeLoadingProgress = () => {
+            progressPaused = false;
+        };
+    }
+
+    function showPopup(popupNumber) {
+        const overlay = document.getElementById(`popup-overlay-${popupNumber}`);
+        overlay.classList.add('show');
+    }
+
+    function handlePopupResponse(popupNumber, response) {
+        console.log(`[v2] Popup ${popupNumber} response: ${response}`);
+
+        if (popupNumber === 1) {
+            const improvementField = document.getElementById('improvement-area-input');
+            if (improvementField) {
+                improvementField.value = response;
+            }
+        }
+
+        const overlay = document.getElementById(`popup-overlay-${popupNumber}`);
+        overlay.classList.remove('show');
+
+        if (popupNumber === 3) {
+            setTimeout(() => {
+                document.querySelector('.loading-screen-container > .max-w-3xl > .bg-white').style.display = 'none';
+                // Email-capture step removed (A/B test "skip email" won) —
+                // submit straight through with no email. User provides email
+                // on the payment page instead.
+                submitAnswers();
+            }, 300);
+        } else {
+            if (window.resumeLoadingProgress) {
+                window.resumeLoadingProgress();
+            }
+        }
+    }
+
+    // ── Format answers for submission ──
+    function formatAnswersForSubmission() {
+        const formattedAnswers = {};
+        items.forEach((item, idx) => {
+            if (answers[idx] !== null) {
+                if (item.type === 'challenge') {
+                    const ch = memoryChallenges[item.challengeIdx];
+                    formattedAnswers[`__challenge:${ch.id}`] = answers[idx];
+                } else {
+                    formattedAnswers[item.id] = answers[idx];
+                }
+            }
+        });
+        return formattedAnswers;
+    }
+
+    // The last question stays on screen and tappable while the POST is in
+    // flight, so a late tap could otherwise advance into a second submit.
+    let answersSubmitted = false;
+    function submitAnswers(button) {
+        if (answersSubmitted) return;
+        answersSubmitted = true;
+        // Button is optional — present when this is invoked from a CTA
+        // (the now-removed email-capture step had one), absent when
+        // called straight from handlePopupResponse(3) after popup 3.
+        if (button) {
+            button.disabled = true;
+            button.innerText = "Processing...";
+        }
+
+        document.getElementById('answers-input').value =
+            JSON.stringify(formatAnswersForSubmission());
+        // Email is collected on the payment page now, not here.
+        document.getElementById('email-input').value = '';
+
+        hasUnsavedChanges = false;
+
+        // A member taking a library test is not in the funnel: their
+        // completion is sent server-side as full_test_completed instead.
+        if (typeof posthog !== 'undefined' && posthog.capture) {
+            posthog.capture('quiz_completed', {
+                quiz_type: 'default',
+                total_questions: totalQuestions,
+                answers: answers,
+            });
+        }
+
+        document.getElementById('answers-form').submit();
+    }
+
+    // ── Memory challenge rendering ──
+    function clearChallengeTimer() {
+        // Idempotent — safe to call when no timer is active. Owns BOTH the
+        // interval handle and the active flag so callers don't have to care.
+        if (challengeTimerId !== null) {
+            clearInterval(challengeTimerId);
+            challengeTimerId = null;
+        }
+        challengeTimerActive = false;
+    }
+
+    function renderChallenge(challengeIdx) {
+        // Defensive: kill any prior interval before starting a new one. Without
+        // this, a re-entrant render (e.g. navigating back to a previous
+        // challenge while a stale setTimeout from selectChallengeAnswer is
+        // still pending) leaves the old interval running. The orphaned
+        // interval keeps ticking past secondsLeft=0 and re-fires
+        // renderRecallPhase every second, painting the recall UI on top of
+        // whatever question is currently on screen.
+        clearChallengeTimer();
+        challengeTimerActive = true;
+        const challenge = memoryChallenges[challengeIdx];
+
+        container.innerHTML = `
+            <div class="question-container">
+                <div class="ch-badge">Memory Challenge</div>
+                <div class="question-text">${escapeHtml(challenge.title)}</div>
+                <div class="ch-memorize">${buildMemorizeContent(challenge)}</div>
+                <div class="ch-timer">
+                    <div class="ch-timer-text" id="ch-timer-text">${challenge.memorize_time}</div>
+                    <div class="ch-timer-bar">
+                        <div class="ch-timer-bar-fill" id="ch-timer-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Animate timer bar
+        const timerBar = document.getElementById('ch-timer-bar-fill');
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                timerBar.style.transition = `width ${challenge.memorize_time}s linear`;
+                timerBar.style.width = '0%';
+            });
+        });
+
+        // Countdown — capture the interval handle locally so the callback
+        // clears the right one even if challengeTimerId has been reassigned
+        // by a subsequent renderChallenge call.
+        let secondsLeft = challenge.memorize_time;
+        const myTimerId = setInterval(() => {
+            secondsLeft--;
+            const timerText = document.getElementById('ch-timer-text');
+            if (timerText) timerText.textContent = secondsLeft;
+            if (secondsLeft <= 0) {
+                clearInterval(myTimerId);
+                // Only advance to recall if THIS is still the active timer.
+                // Stale callbacks from orphaned intervals must be no-ops.
+                if (challengeTimerId === myTimerId) {
+                    challengeTimerId = null;
+                    challengeTimerActive = false;
+                    renderRecallPhase(challenge, challengeIdx);
+                }
+            }
+        }, 1000);
+        challengeTimerId = myTimerId;
+    }
+
+    function buildMemorizeContent(challenge) {
+        switch (challenge.type) {
+            case 'sequence':
+                return `<div class="ch-items">${challenge.items.map(item =>
+                    `<div class="ch-item">${escapeHtml(item)}</div>`
+                ).join('')}</div>`;
+
+            case 'words':
+                return `<div class="ch-items words">${challenge.items.map(item =>
+                    `<div class="ch-item">${escapeHtml(item)}</div>`
+                ).join('')}</div>`;
+
+            case 'pairs':
+                return challenge.items.map(([key, val]) =>
+                    `<div class="ch-pair">
+                        <span class="ch-pair-key">${escapeHtml(key)}</span>
+                        <span class="ch-pair-arrow">&rarr;</span>
+                        <span class="ch-pair-val">${escapeHtml(val)}</span>
+                    </div>`
+                ).join('');
+
+            case 'colors':
+                return `<div class="ch-colors">${challenge.items.map((color, i) =>
+                    `<div class="ch-color">
+                        <div class="ch-color-circle" style="background:${color}"></div>
+                        <span class="ch-color-label">${escapeHtml(challenge.item_labels[i])}</span>
+                    </div>`
+                ).join('')}</div>`;
+
+            case 'instruction':
+                return `<div class="ch-instruction">${escapeHtml(challenge.items[0])}</div>`;
+
+            case 'grid': {
+                const size = challenge.grid_size;
+                let cells = '';
+                for (let i = 0; i < size * size; i++) {
+                    const on = challenge.highlighted.includes(i) ? ' on' : '';
+                    cells += `<div class="ch-cell${on}"></div>`;
+                }
+                return `<div class="ch-grid" style="grid-template-columns:repeat(${size},1fr)">${cells}</div>`;
+            }
+
+            case 'color_grid': {
+                const rows = challenge.color_grid;
+                const cols = rows[0].length;
+                let cells = '';
+                rows.forEach(row => {
+                    row.forEach(color => {
+                        cells += `<div class="ch-color-cell" style="background:${color}"></div>`;
+                    });
+                });
+                return `<div class="ch-grid" style="grid-template-columns:repeat(${cols},1fr)">${cells}</div>`;
+            }
+
+            default:
+                return '';
+        }
+    }
+
+    function renderRecallPhase(challenge, challengeIdx) {
+        let optionsHtml;
+
+        if (challenge.type === 'grid') {
+            const size = challenge.grid_size;
+            optionsHtml = `<div class="ch-grid-options">${challenge.options.map((cells, i) => {
+                let gridCells = '';
+                for (let c = 0; c < size * size; c++) {
+                    const on = cells.includes(c) ? ' on' : '';
+                    gridCells += `<div class="ch-mini-cell${on}"></div>`;
+                }
+                return `<div class="ch-grid-option" onclick="selectChallengeAnswer(${challengeIdx}, ${i})">
+                    <div class="ch-mini-grid" style="grid-template-columns:repeat(${size},1fr)">${gridCells}</div>
+                </div>`;
+            }).join('')}</div>`;
+        } else {
+            optionsHtml = `<div class="ch-options">${challenge.options.map((opt, i) =>
+                `<div class="ch-option" onclick="selectChallengeAnswer(${challengeIdx}, ${i})">${escapeHtml(String(opt))}</div>`
+            ).join('')}</div>`;
+        }
+
+        container.innerHTML = `
+            <div class="question-container">
+                <div class="ch-badge">Memory Challenge</div>
+                <div class="question-text">${escapeHtml(challenge.question)}</div>
+                ${optionsHtml}
+            </div>
+        `;
+    }
+
+    function selectChallengeAnswer(challengeIdx, selectedIdx) {
+        // Recall phase has no live timer, but be defensive — clear any
+        // lingering handle so a stale tick can't paint over the next question.
+        clearChallengeTimer();
+        const challenge = memoryChallenges[challengeIdx];
+        const isCorrect = selectedIdx === challenge.correct;
+        const score = isCorrect ? 1 : 5;
+
+        // Store answer at the current position in the unified items array
+        answers[currentQuestionIndex] = score;
+
+        // Lock options and mark the user's selection — but don't reveal
+        // whether it's right or wrong. Keeps the quiz feeling like an
+        // assessment rather than a graded test.
+        const options = container.querySelectorAll('.ch-option, .ch-grid-option');
+        options.forEach((opt, i) => {
+            opt.style.pointerEvents = 'none';
+            if (i === selectedIdx) {
+                opt.classList.add('selected');
+            }
+        });
+
+        if (typeof posthog !== 'undefined' && posthog.capture) {
+            posthog.capture('quiz_challenge_answered', {
+                quiz_type: 'default',
+                challenge_id: challenge.id,
+                correct: isCorrect,
+                question_number: currentQuestionIndex + 1,
+                total_questions: totalQuestions,
+            });
+        }
+
+        // Auto-advance shortly after the click registers — no correctness
+        // feedback to display, so we don't need the longer delay.
+        setTimeout(() => goForward(), 250);
+    }
+
+    // ── Career intake (multi-choice questions shown AFTER Likert quiz) ──
+    // Rendered inline into the same #questions-container as Likert items so
+    // the look-and-feel matches: .question-text + .v2-option-bar buttons.
+    const careerIntakeQuestions = [];
+    let careerIntakeIdx = 0;
+
+    function renderCareerIntake() {
+        if (careerIntakeQuestions.length === 0) {
+            showLoadingScreen();
+            return;
+        }
+        if (careerIntakeIdx >= careerIntakeQuestions.length) {
+            // Done with intake — run the existing loading/submit flow.
+            showLoadingScreen();
+            return;
+        }
+        const q = careerIntakeQuestions[careerIntakeIdx];
+        container.innerHTML = `
+            <div class="question-container">
+                <div class="question-text">${escapeHtml(q.question)}</div>
+                <div class="v2-options">
+                    ${q.options.map(o => `
+                        <div class="v2-option-bar agree" data-value="${escapeHtml(o.value)}">
+                            ${escapeHtml(o.label)}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        lockAnswersBriefly();
+        container.querySelectorAll('.v2-option-bar').forEach(bar => {
+            bar.addEventListener('click', () => {
+                if (Date.now() < answersLockedUntil) return;
+                const value = bar.dataset.value;
+                const inputId = q.field.replace(/_/g, '-') + '-input';
+                const input = document.getElementById(inputId);
+                if (input) { input.value = value; }
+                container.querySelectorAll('.v2-option-bar').forEach(b => {
+                    b.classList.toggle('selected', b === bar);
+                });
+                scheduleAdvance(() => {
+                    careerIntakeIdx++;
+                    renderCareerIntake();
+                });
+            });
+        });
+    }
+
+    // ── Start ──
+    renderQuestion();
+</script>
+
+
+    <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init Ie Ts Ms Ee Es Rs capture Ge calculateEventProperties Os register register_once register_for_session unregister unregister_for_session js getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Ds Fs createPersonProfile Ls Ps opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Cs debug I As getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_uBNyTi2CFMuzmT1SZTkka9cpooJc4ggUYl5LyIkn34l', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+        autocapture: false,
+        // Disable $pageleave (auto-fires alongside every $pageview, ~25k/day,
+        // not used in any insight/funnel) and force-disable $web_vitals.
+        // Bare `capture_performance: false` was being overridden by remote
+        // project config; the object form pins it client-side.
+        capture_pageleave: false,
+        capture_performance: { web_vitals: false, network_timing: false },
+        disable_session_recording: true,
+        // Skip the /flags call posthog-js makes on every page load. Nothing in the
+        // browser reads a flag — every A/B test is bucketed server-side in
+        // quiz/views.py, where posthog-python evaluates flags locally (free) using
+        // POSTHOG_PERSONAL_API_KEY. That call was the ENTIRE PostHog bill: ~3.9M
+        // billable requests/month at ~$196, and ~90% of them came from page loads
+        // that never even registered a $pageview (crawlers, instant bounces), since
+        // /flags fires on init while events are batched and flushed later.
+        // Re-enable only if something client-side starts reading flags or surveys —
+        // survey display conditions go through /flags too.
+        advanced_disable_flags: true,
+    })
+</script>
+
+
+
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKMLWBH7"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    
+    <!-- Google tag (gtag.js) event -->
+    <script>
+        console.log('pushed event quiz');
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: 'quiz'
+            
+            
+        });
+    </script>
+
+    <script>
+    
+        posthog.identify('e5149c7506bf4ce69dc469f6ca909b34');
+    
+
+    
+        posthog.capture('quiz');
+    
+
+    
+</script>
+
+
+    <!-- JavaScript for mobile menu -->
+    
+
+    
+
+
+    
+<!-- Cookie Consent Banner -->
+<!-- Inline z-index (not Tailwind z-[70]) so we don't depend on a CSS rebuild.
+     Must sit above the quiz's bottom-progress bar (z-60) so the banner stays
+     clickable. Below the popup/interstitial overlays (z-100) — those are
+     full-screen and intentionally cover everything during their flow. -->
+<div id="cookie-consent-banner" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg p-4 hidden" style="z-index: 70;">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-sm text-gray-600 text-center sm:text-left">
+            We use cookies to measure site performance and improve your experience. By accepting, you consent to analytics and advertising cookies.
+        </p>
+        <div class="flex gap-2 shrink-0">
+            <button id="cookie-reject" class="btn btn-ghost btn-sm text-gray-600 border border-gray-300">Reject</button>
+            <button id="cookie-accept" class="btn btn-brand btn-sm">Accept</button>
+        </div>
+    </div>
+</div>
+<script>
+    (function() {
+        var STORAGE_KEY = 'cookie_consent';
+        var COUNTRY_KEY = 'cookie_consent_country';
+        // EEA (EU 27 + Iceland, Liechtenstein, Norway) + UK
+        var CONSENT_REQUIRED = [
+            'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+            'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+            'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+            'IS', 'LI', 'NO',
+            'GB'
+        ];
+
+        var SHOWN_KEY = 'cookie_banner_shown_tracked';
+        var bannerCountry = null;
+
+        // Accept-rate tracking. Sent instantly (not batched) because Reject
+        // opts PostHog out right after, which would drop a queued event.
+        function track(eventName) {
+            if (typeof posthog === 'undefined' || typeof posthog.capture !== 'function') return;
+            posthog.capture(eventName, {
+                consent_country: bannerCountry,
+                consent_language: 'en'
+            }, { send_instantly: true });
+        }
+
+        function updateConsent(granted) {
+            var state = granted ? 'granted' : 'denied';
+            gtag('consent', 'update', {
+                'ad_storage': state,
+                'ad_user_data': state,
+                'ad_personalization': state,
+                'analytics_storage': state
+            });
+            // PostHog is opted in by default. Only call opt_out for EEA
+            // users who explicitly reject — early events have already
+            // fired by the time this runs, but at least no new ones do.
+            if (!granted && typeof posthog !== 'undefined' && typeof posthog.opt_out_capturing === 'function') {
+                posthog.opt_out_capturing();
+            }
+        }
+
+        function showBanner(countryCode) {
+            bannerCountry = countryCode;
+            document.getElementById('cookie-consent-banner').classList.remove('hidden');
+            // The banner reappears on every page until a choice is made;
+            // count it once per browser session.
+            try {
+                if (sessionStorage.getItem(SHOWN_KEY)) return;
+                sessionStorage.setItem(SHOWN_KEY, '1');
+            } catch (e) {}
+            track('cookie_banner_shown');
+        }
+
+        function hideBanner() {
+            document.getElementById('cookie-consent-banner').classList.add('hidden');
+        }
+
+        function handleConsentFlow(countryCode) {
+            // Only require consent for EEA + UK users
+            if (CONSENT_REQUIRED.indexOf(countryCode) === -1) {
+                updateConsent(true);
+                return;
+            }
+
+            // EEA/UK: check for saved preference
+            var saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'granted') {
+                updateConsent(true);
+            } else if (saved === 'denied') {
+                // consent stays denied (defaults already set)
+            } else {
+                showBanner(countryCode);
+            }
+        }
+
+        // Check for cached country first
+        var cachedCountry = localStorage.getItem(COUNTRY_KEY);
+        if (cachedCountry) {
+            handleConsentFlow(cachedCountry);
+        } else {
+            // Fetch geolocation, then decide
+            fetch('/geolocation/')
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    var code = (data.country_code || 'US').toUpperCase();
+                    localStorage.setItem(COUNTRY_KEY, code);
+                    handleConsentFlow(code);
+                })
+                .catch(function() {
+                    // On error, assume US (no banner)
+                    localStorage.setItem(COUNTRY_KEY, 'US');
+                    updateConsent(true);
+                });
+        }
+
+        document.getElementById('cookie-accept').addEventListener('click', function() {
+            localStorage.setItem(STORAGE_KEY, 'granted');
+            track('cookie_consent_accepted');
+            updateConsent(true);
+            hideBanner();
+        });
+
+        document.getElementById('cookie-reject').addEventListener('click', function() {
+            localStorage.setItem(STORAGE_KEY, 'denied');
+            track('cookie_consent_rejected');
+            updateConsent(false);
+            hideBanner();
+        });
+    })();
+</script>
+
+    
+    
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"76ed305c36cf4456a4d40d6ec65c4356","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

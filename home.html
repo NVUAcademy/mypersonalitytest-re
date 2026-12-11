@@ -1,0 +1,1500 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-brand="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPersonalityTest.org - Discover Who You Truly Are</title>
+    
+    <link rel="canonical" href="https://mypersonalitytest.org/">
+    
+    <link href="/static/css/output.ebb448e8c974.css" rel="stylesheet">
+    
+    <link href="/static/css/themes.dc8d5fb0e04b.css" rel="stylesheet">
+    
+    
+    <link rel="preload" href="/static/fontawesome/webfonts/fa-solid-900.1733cd69c1ac.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/fontawesome/css/fa-subset.d9083cea7c63.css">
+
+    
+
+    
+    <link rel="icon" type="image/svg+xml" href="/static/favicon/favicon.b4ba589fdfd8.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon/apple-touch-icon.04d4c48ebd1a.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon/favicon-32x32.8a97856350de.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon/favicon-16x16.0977c18832f4.png">
+    <link rel="manifest" href="/static/favicon/site.053100cb84a5.webmanifest">
+    
+
+    <style>
+        /* Brand tokens — defaults reproduce the original look exactly.
+           Per-company "vibe" presets override these in css/themes.css,
+           scoped by <html data-brand="...">. */
+        :root {
+            --brand: #10b981;
+            --brand-hover: #059669;
+            --hero-from: #fef3e2;
+            --hero-via: #fed7aa;
+            --hero-to: #fdba74;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-via) 50%, var(--hero-to) 100%);
+        }
+        .brand-green {
+            color: var(--brand);
+        }
+        .bg-brand-green {
+            background-color: var(--brand);
+        }
+        .btn-brand {
+            background-color: var(--brand);
+            border-color: var(--brand);
+            color: white;
+        }
+        .btn-brand:hover {
+            background-color: var(--brand-hover);
+            border-color: var(--brand-hover);
+        }
+        .btn-outline.btn-brand {
+            background-color: transparent;
+            border-color: var(--brand);
+            color: var(--brand);
+        }
+        .btn-outline.btn-brand:hover {
+            background-color: var(--brand);
+            border-color: var(--brand);
+            color: white;
+        }
+        .stats-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .stats-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .stats-number {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .testimonial-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: var(--brand) #f1f5f9;
+        }
+        .testimonial-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-thumb {
+            background: var(--brand);
+            border-radius: 4px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-hover);
+        }
+        .testimonial-container {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            padding-bottom: 1rem;
+        }
+        .testimonial-card {
+            min-width: 350px;
+            max-width: 350px;
+            flex-shrink: 0;
+        }
+        @media (max-width: 640px) {
+            .testimonial-card {
+                min-width: 280px;
+                max-width: 280px;
+            }
+        }
+        .trustpilot-star {
+            color: #00b67a;
+        }
+        .scroll-indicator {
+            animation: bounce-horizontal 2s infinite;
+        }
+        @keyframes bounce-horizontal {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(0);
+            }
+            40% {
+                transform: translateX(10px);
+            }
+            60% {
+                transform: translateX(5px);
+            }
+        }
+        .fade-edge {
+            position: relative;
+        }
+        .fade-edge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(to left, #f9fafb, transparent);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            max-height: 300px;
+        }
+
+        .hamburger {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active .line1 {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        .hamburger.active .line2 {
+            opacity: 0;
+        }
+        .hamburger.active .line3 {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #374151;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .cta-section {
+            transition: all 0.3s ease;
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hidden-section {
+            display: none;
+        }
+    </style>
+
+    
+    <link rel="preload" as="image" href="/static/img/mockups/hero-mobile-enneagram-1.e0ef5d75fe61.webp">
+    <style>
+        .text-brand-green { color: #10b981; }
+        .bg-brand-green\/5 { background-color: rgba(16, 185, 129, 0.05); }
+        .bg-brand-green\/10 { background-color: rgba(16, 185, 129, 0.1); }
+        .border-brand-green { border-color: #10b981; }
+        .hover\:border-brand-green:hover { border-color: #10b981; }
+        .hover\:text-brand-green:hover { color: #10b981; }
+        .hover\:bg-brand-green\/5:hover { background-color: rgba(16, 185, 129, 0.05); }
+
+        /* Hero phone mockups (OG-style, equal size, subtle overlap) */
+        .hero-phones { display: flex; align-items: center; justify-content: center; }
+        .hero-phone { position: relative; flex: 1 1 0; max-width: 185px; background: #111827; border-radius: 1.75rem; padding: 5px; box-shadow: 0 20px 38px -14px rgba(0,0,0,0.45); }
+        .hero-phone img { display: block; width: 100%; border-radius: 1.4rem; }
+        .hero-phone--center { z-index: 3; margin-left: -14px; margin-right: -14px; }
+        .hero-phone--side { z-index: 1; }
+        @media (max-width: 640px) {
+            .hero-phone--center { margin-left: -8px; margin-right: -8px; }
+        }
+    </style>
+
+
+    <!-- Google Consent Mode v2 defaults — must load before GTM -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // EEA (EU 27 + Iceland, Liechtenstein, Norway) + UK
+    var __consentRequired = [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+        'IS', 'LI', 'NO',
+        'GB'
+    ];
+    var __cachedCountry = localStorage.getItem('cookie_consent_country');
+
+    // Only set denied defaults for EEA/UK users (or unknown first-time visitors)
+    if (!__cachedCountry || __consentRequired.indexOf(__cachedCountry) !== -1) {
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+    }
+</script>
+
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KKMLWBH7');</script>
+<!-- End Google Tag Manager -->
+
+    
+
+    
+
+</head>
+<body class="bg-white">
+    
+    <header class="bg-white py-4 shadow-sm relative z-10 header-container">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Main navbar -->
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    
+                    <i class="fas fa-lightbulb brand-green text-2xl"></i>
+                    <a href="/">
+                    <div class="flex flex-col">
+                        <span class="text-lg font-bold">MyPersonalityTest.org</span>
+                        <span class="text-xs text-gray-500 -mt-1">Science-Backed</span>
+                    </div>
+                    </a>
+                    
+                </div>
+
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="/dashboard/support/" class="btn btn-ghost text-gray-600 text-base">Support</a>
+                    <a href="/cdn-cgi/l/email-protection#493a3c3939263b3d092430392c3b3a26272825203d303d2c3a3d67263b2e" class="btn btn-ghost text-gray-600 text-base">Email Us</a>
+                    <a href="/dashboard/profile/" class="btn btn-brand text-base">My Dashboard</a>
+                </div>
+
+                <!-- Mobile hamburger menu -->
+                <div class="lg:hidden">
+                    <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                        <div class="line1"></div>
+                        <div class="line2"></div>
+                        <div class="line3"></div>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Mobile menu -->
+            <div class="mobile-menu lg:hidden" id="mobileMenu">
+                <div class="pt-4 pb-2 space-y-3">
+                    <a href="/dashboard/support/" class="w-full btn btn-ghost text-gray-600 text-left justify-start">Support</a>
+                    <a href="/cdn-cgi/l/email-protection#aad9dfdadac5d8deeac7d3dacfd8d9c5c4cbc6c3ded3decfd9de84c5d8cd" class="w-full btn btn-ghost text-gray-600 text-left justify-start">Email Us</a>
+                    <a href="/dashboard/profile/" class="w-full btn btn-brand text-left justify-start">My Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+
+    
+    <!-- Section 1: Hero -->
+    <section class="hero-gradient py-8 lg:py-16">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
+                <div class="space-y-6">
+                    <div class="flex items-center justify-center lg:justify-start gap-6 text-sm text-gray-700">
+                        <span class="flex items-center gap-1.5"><i class="fas fa-clock text-brand-green"></i> 4 minutes</span>
+                        <span class="flex items-center gap-1.5"><i class="fas fa-users text-brand-green"></i> 2M+ tested</span>
+                    </div>
+                    
+                    <div class="text-center lg:text-left">
+                        <span class="inline-block text-sm font-semibold text-brand-green bg-white/60 px-4 py-1.5 rounded-full uppercase tracking-wider">THE PERSONALITY TEST</span>
+                    </div>
+                    
+                    <h1 class="text-4xl lg:text-5xl font-bold leading-tight text-gray-900 text-center lg:text-left">
+                        What Really Makes You You?
+                    </h1>
+                    
+                    <p class="text-xl text-gray-700 leading-relaxed text-center lg:text-left">
+                        Understand yourself and your potential — in just 4 minutes.
+                    </p>
+                    <div id="ctaContainer" class="pt-4">
+                        <div id="genderSelection" class="cta-section space-y-3 fade-in">
+                            <div class="space-y-3">
+                                <button onclick="selectGender('F')" class="w-full btn btn-brand btn-lg px-6 flex items-center justify-center gap-2.5">
+                                    <i class="fas fa-user"></i>
+                                    Start Test — I'm Female
+                                </button>
+                                <button onclick="selectGender('M')" class="w-full btn btn-lg px-6 flex items-center justify-center gap-2.5 bg-white text-brand-green border-2 border-brand-green hover:bg-brand-green/5 transition-colors shadow-md">
+                                    <i class="fas fa-user"></i>
+                                    Start Test — I'm Male
+                                </button>
+                            </div>
+                            <p class="text-sm text-gray-500 text-center lg:text-left">Take the free assessment. Premium deep-dive reports available.</p>
+                        </div>
+
+                        <div id="ageSelection" class="cta-section hidden-section space-y-3">
+                            <p class="text-sm text-gray-600">Select your age range</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <button onclick="selectAge('18-24')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">18-24</button>
+                                <button onclick="selectAge('25-34')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">25-34</button>
+                                <button onclick="selectAge('35-44')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">35-44</button>
+                                <button onclick="selectAge('45-54')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">45-54</button>
+                                <button onclick="selectAge('55-64')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">55-64</button>
+                                <button onclick="selectAge('65+')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">65+</button>
+                            </div>
+                            <button onclick="goBackToGender()" class="text-sm text-gray-500 hover:text-gray-700 underline">
+                                &larr; Back
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-8 lg:pt-0 flex flex-col items-center space-y-6">
+                    
+                    
+                    <div class="w-full hero-phones">
+                        <div class="hero-phone hero-phone--side">
+                            <img src="/static/img/mockups/hero-mobile-enneagram-2.81e738c0ed93.webp" alt=""
+                                 width="720" height="1542" loading="lazy">
+                        </div>
+                        <div class="hero-phone hero-phone--center">
+                            <img src="/static/img/mockups/hero-mobile-enneagram-1.e0ef5d75fe61.webp"
+                                 alt="iPhone mockups showing the personality test interface with questions and results"
+                                 width="720" height="1542">
+                        </div>
+                        <div class="hero-phone hero-phone--side">
+                            <img src="/static/img/mockups/hero-mobile-enneagram-3.41a45718181f.webp" alt=""
+                                 width="720" height="1542" loading="lazy">
+                        </div>
+                    </div>
+                    
+                    <!-- team-note A/B: both team notes omitted in the removed arm -->
+                    <!-- Team message - desktop only -->
+                    <div class="hidden lg:block w-full max-w-[360px] lg:max-w-md">
+                        <div class="bg-white/80 rounded-lg p-4 shadow-sm border border-gray-200">
+                            <p class="text-xs text-gray-700 leading-relaxed">
+                                Independent user research shows that participants consistently describe this test as insightful, practical, and enjoyable to complete.
+                            </p>
+                            <p class="text-xs text-gray-500 mt-2">— MyPersonalityTest.org Team</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Team message - mobile only -->
+            <div class="pt-12 px-4 max-w-2xl mx-auto lg:hidden">
+                <div class="bg-white rounded-lg p-5 shadow-sm border border-gray-200">
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        Independent user research shows that participants consistently describe this test as insightful, practical, and enjoyable to complete.
+                    </p>
+                    <p class="text-xs text-gray-500 mt-3">— MyPersonalityTest.org Team</p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- hero-only A/B: every section between the hero and the footer is omitted in the hero_only arm -->
+    <!-- Section 2: Why Take This Test? -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-5">
+            <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-8 lg:mb-12">Why Take This Test?</h2>
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center"><!-- report-image A/B: removed arm drops the image column -->
+                <div class="space-y-6 mb-10 lg:mb-0">
+                    <!-- Career -->
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-brand-green/10 iq-accent-cobalt rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fas fa-check text-brand-green text-base"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-1.5">Career</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Find the career paths where your specific type naturally thrives.</p>
+                        </div>
+                    </div>
+
+                    <!-- Relationships -->
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-brand-green/10 iq-accent-punch rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fas fa-clock text-brand-green text-base"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-1.5">Relationships</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Stop recurring arguments by understanding your core triggers.</p>
+                        </div>
+                    </div>
+
+                    <!-- Growth -->
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-brand-green/10 iq-accent-aqua rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fas fa-chart-bar text-brand-green text-base"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-1.5">Growth</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Break the specific bad habits holding your Enneagram type back.</p>
+                        </div>
+                    </div>
+
+                    <!-- Download Report -->
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-brand-green/10 iq-accent-sunflower rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fas fa-file-download text-brand-green text-base"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-1.5">Get the Most Detailed Report and Download Results</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Receive a comprehensive PDF report with your complete personality profile, strengths, and growth opportunities.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center lg:justify-end">
+                    <div class="relative">
+                        <div class="bg-white rounded-lg shadow-xl border border-gray-200 p-2 lg:p-3">
+                            <img
+                                    src="/static/img/report-preview.d185d60a7421.webp"
+                                    alt="Example personality test report"
+                                    class="w-full max-w-sm lg:max-w-md rounded">
+                        </div>
+                        <div class="absolute -top-3 -right-3 bg-brand-green text-white px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5">
+                            <i class="fas fa-file-pdf text-xs"></i>
+                            <span class="text-xs font-bold">PDF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sections 3-4 (Real Stories, the science) and 6 (What will you get) were removed on
+         2026-11-25: the shorter page won landing-page-length-v1 (PostHog experiment 603304,
+         +9.6% exposed->quiz start, 145% of planned sample) and is now the only page. -->
+    <!-- Section 5: How it Works -->
+    <section class="py-16 bg-white">
+        <div class="max-w-3xl mx-auto px-5">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">How it works</h2>
+
+            <div class="space-y-5 mb-12">
+                <!-- Step 1 -->
+                <div class="bg-gray-50 rounded-2xl p-6 md:p-8 flex gap-4 md:gap-6">
+                    <div class="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center">
+                        <span class="text-2xl md:text-3xl font-bold text-gray-500">1</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-gray-900 text-xl md:text-2xl mb-2">Focus In</h3>
+                        <p class="text-gray-500 text-base md:text-lg">Find a quiet moment. You'll need just 4 minutes of honest attention.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-gray-50 rounded-2xl p-6 md:p-8 flex gap-4 md:gap-6">
+                    <div class="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center">
+                        <span class="text-2xl md:text-3xl font-bold text-gray-500">2</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-gray-900 text-xl md:text-2xl mb-2">Take the Test</h3>
+                        <p class="text-gray-500 text-base md:text-lg">Answer research-backed questions designed to uncover how you think, feel, and operate.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-gray-50 rounded-2xl p-6 md:p-8 flex gap-4 md:gap-6">
+                    <div class="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center">
+                        <span class="text-2xl md:text-3xl font-bold text-gray-500">3</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-gray-900 text-xl md:text-2xl mb-2">Access Your Report</h3>
+                        <p class="text-gray-500 text-base md:text-lg">Discover who you are — and what you're capable of.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div id="ctaContainer2" class="max-w-md mx-auto text-center space-y-3">
+                <p class="text-sm text-gray-500 mb-4">Start the test by clicking below</p>
+                <div id="genderSelection2" class="cta-section fade-in">
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <button onclick="selectGender2('M')" class="w-full sm:w-auto btn btn-brand btn-lg px-8 flex items-center justify-center gap-2">
+                            <i class="fas fa-user"></i>
+                            I am Male
+                        </button>
+                        <button onclick="selectGender2('F')" class="w-full sm:w-auto btn btn-lg px-8 flex items-center justify-center gap-2 bg-white text-brand-green border-2 border-brand-green hover:bg-brand-green/5 transition-colors shadow-md">
+                            <i class="fas fa-user"></i>
+                            I am Female
+                        </button>
+                    </div>
+                </div>
+                <div id="ageSelection2" class="cta-section hidden-section space-y-3">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-md mx-auto">
+                        <button onclick="selectAge2('18-24')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">18-24</button>
+                        <button onclick="selectAge2('25-34')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">25-34</button>
+                        <button onclick="selectAge2('35-44')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">35-44</button>
+                        <button onclick="selectAge2('45-54')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">45-54</button>
+                        <button onclick="selectAge2('55-64')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">55-64</button>
+                        <button onclick="selectAge2('65+')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">65+</button>
+                    </div>
+                    <button onclick="goBackToGender2()" class="text-sm text-gray-500 hover:text-gray-700 underline">
+                        &larr; Back
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Why This Test Works -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"><!-- why-image A/B: removed arm drops the image column -->
+                <!-- Text Block -->
+                <div>
+                    <!-- why-dedup A/B: argument copy omitted in the deduped arm; CTA and image stay -->
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-8">Why This Enneagram Test Works</h2>
+
+                    <div class="space-y-6 mb-8">
+                        <p class="text-base lg:text-lg text-gray-700 leading-relaxed">
+                            
+                            Built on the <strong class="font-semibold text-gray-900">Enneagram personality model</strong> and refined using insights from <strong class="font-semibold text-gray-900">over a million users</strong>, this test delivers more than just personality labels. It's designed to uncover the <strong class="font-semibold text-gray-900">hidden patterns</strong> behind how you think, communicate, and make decisions using the <strong class="font-semibold text-gray-900">nine core personality types</strong>.
+                            
+                        </p>
+                        <p class="text-base lg:text-lg text-gray-700 leading-relaxed">
+                            So you can understand your <strong class="font-semibold text-gray-900">underlying motivations</strong>, <strong class="font-semibold text-gray-900">break bad habits</strong>, and improve how you connect with others.
+                        </p>
+                    </div>
+
+                    <p class="text-xl lg:text-2xl font-bold text-brand-green leading-relaxed mb-10">
+                        Backed by real research and made to create real change.
+                    </p>
+                    
+
+                    <!-- CTA -->
+                    <div class="max-w-md">
+                        <p class="text-sm text-gray-500 mb-4">Start the test by clicking below</p>
+                        <div id="genderSelection3" class="cta-section fade-in">
+                            <div class="flex gap-3">
+                                <button onclick="selectGender3('M')" class="flex-1 btn btn-brand btn-lg flex items-center justify-center gap-2">
+                                    <i class="fas fa-user"></i>
+                                    I am Male
+                                </button>
+                                <button onclick="selectGender3('F')" class="flex-1 btn btn-lg flex items-center justify-center gap-2 bg-white text-brand-green border-2 border-brand-green hover:bg-brand-green/5 transition-colors shadow-md">
+                                    <i class="fas fa-user"></i>
+                                    I am Female
+                                </button>
+                            </div>
+                        </div>
+                        <div id="ageSelection3" class="cta-section hidden-section space-y-3">
+                            <div class="grid grid-cols-3 gap-3">
+                                <button onclick="selectAge3('18-24')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">18-24</button>
+                                <button onclick="selectAge3('25-34')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">25-34</button>
+                                <button onclick="selectAge3('35-44')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">35-44</button>
+                                <button onclick="selectAge3('45-54')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">45-54</button>
+                                <button onclick="selectAge3('55-64')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">55-64</button>
+                                <button onclick="selectAge3('65+')" class="btn btn-lg bg-white text-gray-800 border-2 border-gray-300 hover:border-brand-green hover:text-brand-green transition-colors">65+</button>
+                            </div>
+                            <button onclick="goBackToGender3()" class="text-sm text-gray-500 hover:text-gray-700 underline">
+                                &larr; Back
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Block -->
+                <div class="flex justify-center lg:justify-end">
+                    <div class="relative max-w-lg w-full">
+                        <img
+                            src="/static/img/Enneagram test analysis.a33652966547.webp"
+                            loading="lazy" decoding="async"
+                            alt="Enneagram test analysis"
+                            class="w-full h-auto rounded-2xl object-cover"
+                            style="aspect-ratio: 4/5; max-height: 600px;"
+                        >
+                        <div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-lg shadow-lg">
+                            <p class="text-sm font-bold text-brand-green">MyPersonalityTest.org</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- page-length-more A/B: sections 8+ omitted in the trimmed arm -->
+    
+    <!-- Section 8: Reviews -->
+    <section class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-5">
+            <h2 class="text-3xl lg:text-5xl font-bold text-gray-900 text-center mb-12 leading-tight px-4 max-w-4xl mx-auto">
+                Thousands have transformed their lives with personality insights
+            </h2>
+
+            
+            <!-- Reviews carousel -->
+            <div class="relative mb-12" id="reviewsCarousel">
+                <div class="overflow-hidden">
+                    <div class="flex transition-transform duration-500 ease-in-out" id="reviewsTrack">
+                        <!-- Review 1 - Benny K. -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="bg-white rounded-2xl p-8 shadow-sm h-full">
+                                <div class="flex items-start gap-3 mb-5">
+                                    <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0">
+                                        <span class="text-white font-bold text-xl" data-localized-review="0:initial">S</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="font-bold text-gray-900" data-localized-review="0:name">Sarah M. 🇺🇸</span>
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-check-circle text-brand-green text-sm"></i>
+                                                <span class="text-sm text-gray-500">Verified</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-0.5">
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    "It was weirdly accurate — like someone handed me a mirror and said, 'Here's the real you.' A little uncomfortable, a lot eye-opening."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 - Nicole J. -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="bg-white rounded-2xl p-8 shadow-sm h-full">
+                                <div class="flex items-start gap-3 mb-5">
+                                    <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center flex-shrink-0">
+                                        <span class="text-white font-bold text-xl" data-localized-review="1:initial">D</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="font-bold text-gray-900" data-localized-review="1:name">Daniel K. 🇺🇸</span>
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-check-circle text-brand-green text-sm"></i>
+                                                <span class="text-sm text-gray-500">Verified</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-0.5">
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    "Honestly? I felt understood for the first time in ages. It was like someone read the manual I didn't know existed for how I function."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Review 3 - Caroline M. -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="bg-white rounded-2xl p-8 shadow-sm h-full">
+                                <div class="flex items-start gap-3 mb-5">
+                                    <div class="w-12 h-12 rounded-full bg-pink-500 flex items-center justify-center flex-shrink-0">
+                                        <span class="text-white font-bold text-xl" data-localized-review="2:initial">M</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="font-bold text-gray-900" data-localized-review="2:name">Marcus T. 🇺🇸</span>
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-check-circle text-brand-green text-sm"></i>
+                                                <span class="text-sm text-gray-500">Verified</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-0.5">
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    "Reading through my results felt like therapy and a pep talk rolled into one. Comforting, a little spooky, and totally spot-on."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Review 4 - Marta V. -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="bg-white rounded-2xl p-8 shadow-sm h-full">
+                                <div class="flex items-start gap-3 mb-5">
+                                    <div class="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center flex-shrink-0">
+                                        <span class="text-white font-bold text-xl" data-localized-review="3:initial">L</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="font-bold text-gray-900" data-localized-review="3:name">Lisa N. 🇺🇸</span>
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-check-circle text-brand-green text-sm"></i>
+                                                <span class="text-sm text-gray-500">Verified</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-0.5">
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    "I thought it would be just another personality quiz — but it nailed me. It's wild how accurate it was. Made me feel seen and normal."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Review 5 - Melody S. -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="bg-white rounded-2xl p-8 shadow-sm h-full">
+                                <div class="flex items-start gap-3 mb-5">
+                                    <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+                                        <span class="text-white font-bold text-xl" data-localized-review="4:initial">A</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="font-bold text-gray-900" data-localized-review="4:name">Alex P. 🇺🇸</span>
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-check-circle text-brand-green text-sm"></i>
+                                                <span class="text-sm text-gray-500">Verified</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-0.5">
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    "I didn't realize how disconnected I'd been from myself until I read this. It helped me reconnect with parts of me I'd buried or forgotten."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Review 6 - Margarita D. -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="bg-white rounded-2xl p-8 shadow-sm h-full">
+                                <div class="flex items-start gap-3 mb-5">
+                                    <div class="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0">
+                                        <span class="text-white font-bold text-xl" data-localized-review="5:initial">J</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="font-bold text-gray-900" data-localized-review="5:name">Jordan F. 🇺🇸</span>
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-check-circle text-brand-green text-sm"></i>
+                                                <span class="text-sm text-gray-500">Verified</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-0.5">
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    "What started as curiosity turned into something much deeper. It reflected back my habits, struggles, and even the way I love. So real."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Review 7 - Dorrian T. -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="bg-white rounded-2xl p-8 shadow-sm h-full">
+                                <div class="flex items-start gap-3 mb-5">
+                                    <div class="w-12 h-12 rounded-full bg-teal-500 flex items-center justify-center flex-shrink-0">
+                                        <span class="text-white font-bold text-xl" data-localized-review="6:initial">E</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="font-bold text-gray-900" data-localized-review="6:name">Emma C. 🇺🇸</span>
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-check-circle text-brand-green text-sm"></i>
+                                                <span class="text-sm text-gray-500">Verified</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-0.5">
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    "This test cracked open ideas I've never fully faced before. If you're ready to get honest with yourself, this will take you there."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Review 8 - Roald F. -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="bg-white rounded-2xl p-8 shadow-sm h-full">
+                                <div class="flex items-start gap-3 mb-5">
+                                    <div class="w-12 h-12 rounded-full bg-indigo-500 flex items-center justify-center flex-shrink-0">
+                                        <span class="text-white font-bold text-xl" data-localized-review="7:initial">R</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="font-bold text-gray-900" data-localized-review="7:name">Rachel W. 🇺🇸</span>
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-check-circle text-brand-green text-sm"></i>
+                                                <span class="text-sm text-gray-500">Verified</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-0.5">
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                            <i class="fas fa-star text-brand-green"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-base leading-relaxed">
+                                    "It described how I think with almost uncomfortable accuracy. I've done a lot of tests, but this one actually stuck with me."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel dots -->
+                <div class="flex justify-center gap-2 mt-8" id="reviewsDots"></div>
+            </div>
+
+            <!-- Rating summary -->
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-16">
+                <div class="text-center">
+                    <p class="text-sm text-gray-500 mb-2">Reviews</p>
+                    <p class="text-5xl font-bold text-gray-900">8,247</p>
+                </div>
+                <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-16">
+                    <div class="flex gap-1">
+                        <i class="fas fa-star text-brand-green text-3xl"></i>
+                        <i class="fas fa-star text-brand-green text-3xl"></i>
+                        <i class="fas fa-star text-brand-green text-3xl"></i>
+                        <i class="fas fa-star text-brand-green text-3xl"></i>
+                        <i class="fas fa-star text-brand-green text-3xl"></i>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-sm text-gray-500 mb-2">Excellent</p>
+                        <p class="text-5xl font-bold text-gray-900">4.9</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+
+    
+
+    
+
+    
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8 mb-8">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                    
+                    <i class="fas fa-lightbulb brand-green text-2xl"></i>
+                        <div class="flex flex-col">
+                            <span class="text-lg font-bold text-white">MyPersonalityTest.org</span>
+                            <span class="text-xs text-gray-300 -mt-1">Science-Backed</span>
+                        </div>
+                    
+                    </div>
+                    <p class="text-sm text-gray-300">Start your journey to a better you today.</p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-bold text-white">Account</h4>
+                    <div class="space-y-2">
+                        <a href="/help/" class="block text-gray-300 hover:text-white text-sm">Help</a>
+                        <a href="/support/?type=cancel-subscription" class="block text-gray-300 hover:text-white text-sm">Cancel Subscription</a>
+                        <a href="/support/?type=refund-recent-charge" class="block text-gray-300 hover:text-white text-sm">Refund</a>
+                        <a href="/cdn-cgi/l/email-protection#daa9afaaaab5a8ae9ab7a3aabfa8a9b5b4bbb6b3aea3aebfa9aef4b5a8bd" class="block text-gray-300 hover:text-white text-sm">Contact Us</a>
+                        <a href="/free-test/" class="block text-gray-300 hover:text-white text-sm">Free Test</a>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-bold text-white">Legal</h4>
+                    <div class="space-y-2">
+                        <a href="/privacy-policy/" class="block text-gray-300 hover:text-white text-sm">Privacy Policy</a>
+                        <a href="/terms-and-conditions/" class="block text-gray-300 hover:text-white text-sm">Terms of Use</a>
+                        <a href="/refund-policy/" class="block text-gray-300 hover:text-white text-sm">Refund Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 space-y-4">
+                <p class="text-xs text-gray-400">
+                    <b>Disclaimer</b>: This personality test is intended for informational and entertainment purposes only. It does not provide medical, psychological, or professional advice. For any mental health concerns, please consult a qualified professional.
+                </p>
+                <p class="text-xs text-gray-400">&copy; 2026 MyPersonalityTest.org - All rights reserved.</p>
+                <p class="text-xs text-gray-400 mt-1">Operated by MB Inner Capital &middot; Company code 305553189</p>
+
+            </div>
+        </div>
+    </footer>
+
+
+    
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/javascript">
+        function smoothScrollTop() {
+            const start = window.scrollY;
+            const duration = 1200;
+            const startTime = performance.now();
+            function step(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(elapsed / duration, 1);
+                const ease = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+                window.scrollTo(0, start * (1 - ease));
+                if (t < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        const csrftoken = "DewVkKiVuaHtVNxQ22nOk1MMM45fZLdihGCF2U1zByBZdT4CQVAZhYFajgGalEeT";
+
+        window.addEventListener("load", function () {
+            fetch("/init-session/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrftoken,
+                },
+                body: JSON.stringify({
+                    current_url: window.location.href,
+                }),
+                keepalive: true,
+            }).catch(function (err) {
+                if (console) console.warn("init_champ failed", err);
+            });
+        });
+    </script>
+
+    <script type="text/javascript">
+        let selectedGender = '';
+        let selectedAge = '';
+        const GENDER_ONLY = false;
+
+        function selectGender(gender) {
+            selectedGender = gender;
+            if (GENDER_ONLY) { redirectToGuidelines(); return; }
+            const genderSection = document.getElementById('genderSelection');
+            const ageSection = document.getElementById('ageSelection');
+
+            genderSection.classList.add('fade-out');
+            setTimeout(() => {
+                genderSection.classList.add('hidden-section');
+                ageSection.classList.remove('hidden-section');
+                setTimeout(() => {
+                    ageSection.classList.add('fade-in');
+                }, 10);
+            }, 300);
+        }
+
+        function selectAge(age) {
+            selectedAge = age;
+            redirectToGuidelines();
+        }
+
+        function goBackToGender() {
+            const genderSection = document.getElementById('genderSelection');
+            const ageSection = document.getElementById('ageSelection');
+
+            ageSection.classList.remove('fade-in');
+            ageSection.classList.add('fade-out');
+            setTimeout(() => {
+                ageSection.classList.add('hidden-section');
+                genderSection.classList.remove('hidden-section');
+                genderSection.classList.remove('fade-out');
+                setTimeout(() => {
+                    genderSection.classList.add('fade-in');
+                }, 10);
+            }, 300);
+        }
+
+        function selectGender2(gender) {
+            selectedGender = gender;
+            if (GENDER_ONLY) { redirectToGuidelines(); return; }
+            const genderSection = document.getElementById('genderSelection2');
+            const ageSection = document.getElementById('ageSelection2');
+
+            genderSection.classList.add('fade-out');
+            setTimeout(() => {
+                genderSection.classList.add('hidden-section');
+                ageSection.classList.remove('hidden-section');
+                setTimeout(() => {
+                    ageSection.classList.add('fade-in');
+                }, 10);
+            }, 300);
+        }
+
+        function selectAge2(age) {
+            selectedAge = age;
+            redirectToGuidelines();
+        }
+
+        function goBackToGender2() {
+            const genderSection = document.getElementById('genderSelection2');
+            const ageSection = document.getElementById('ageSelection2');
+
+            ageSection.classList.remove('fade-in');
+            ageSection.classList.add('fade-out');
+            setTimeout(() => {
+                ageSection.classList.add('hidden-section');
+                genderSection.classList.remove('hidden-section');
+                genderSection.classList.remove('fade-out');
+                setTimeout(() => {
+                    genderSection.classList.add('fade-in');
+                }, 10);
+            }, 300);
+        }
+
+        function selectGender3(gender) {
+            selectedGender = gender;
+            if (GENDER_ONLY) { redirectToGuidelines(); return; }
+            const genderSection = document.getElementById('genderSelection3');
+            const ageSection = document.getElementById('ageSelection3');
+
+            genderSection.classList.add('fade-out');
+            setTimeout(() => {
+                genderSection.classList.add('hidden-section');
+                ageSection.classList.remove('hidden-section');
+                setTimeout(() => {
+                    ageSection.classList.add('fade-in');
+                }, 10);
+            }, 300);
+        }
+
+        function selectAge3(age) {
+            selectedAge = age;
+            redirectToGuidelines();
+        }
+
+        function goBackToGender3() {
+            const genderSection = document.getElementById('genderSelection3');
+            const ageSection = document.getElementById('ageSelection3');
+
+            ageSection.classList.remove('fade-in');
+            ageSection.classList.add('fade-out');
+            setTimeout(() => {
+                ageSection.classList.add('hidden-section');
+                genderSection.classList.remove('hidden-section');
+                genderSection.classList.remove('fade-out');
+                setTimeout(() => {
+                    genderSection.classList.add('fade-in');
+                }, 10);
+            }, 300);
+        }
+
+        function redirectToGuidelines() {
+            const guidelinesUrl = '/guidelines/';
+            const params = new URLSearchParams({ gender: selectedGender });
+            if (selectedAge) params.set('age', selectedAge);
+            window.location.href = `${guidelinesUrl}?${params.toString()}`;
+        }
+    </script>
+
+    <script type="text/javascript">
+        function initCarousel(trackId, dotsId, { autoplay = 5000 } = {}) {
+            const track = document.getElementById(trackId);
+            const dotsContainer = document.getElementById(dotsId);
+            if (!track || !dotsContainer) return;
+
+            const slides = Array.from(track.children);
+            const totalSlides = slides.length;
+            let currentIndex = 0;
+            let autoplayTimer = null;
+            let startX = 0;
+            let isDragging = false;
+
+            function getSlidesPerView() {
+                const w = window.innerWidth;
+                if (trackId === 'featuresTrack') {
+                    if (w >= 1024) return 4;
+                    if (w >= 640) return 2;
+                    return 1;
+                }
+                // stories and reviews: 3 / 2 / 1
+                if (w >= 1024) return 3;
+                if (w >= 768) return 2;
+                return 1;
+            }
+
+            function getMaxIndex() {
+                return Math.max(0, totalSlides - getSlidesPerView());
+            }
+
+            function updateDots() {
+                const max = getMaxIndex();
+                dotsContainer.innerHTML = '';
+                if (max === 0) {
+                    dotsContainer.style.display = 'none';
+                    return;
+                }
+                dotsContainer.style.display = '';
+                for (let i = 0; i <= max; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = 'w-3 h-3 rounded-full transition-colors duration-300 ' +
+                        (i === currentIndex ? 'bg-brand-green' : 'bg-gray-300 hover:bg-gray-400');
+                    dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+                    dot.addEventListener('click', () => goTo(i));
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            function goTo(index) {
+                const max = getMaxIndex();
+                currentIndex = Math.max(0, Math.min(index, max));
+                const slideWidth = 100 / getSlidesPerView();
+                track.style.transform = 'translateX(-' + (currentIndex * slideWidth) + '%)';
+                updateDots();
+                resetAutoplay();
+            }
+
+            function next() {
+                goTo(currentIndex >= getMaxIndex() ? 0 : currentIndex + 1);
+            }
+
+            function resetAutoplay() {
+                if (autoplayTimer) clearInterval(autoplayTimer);
+                if (autoplay) autoplayTimer = setInterval(next, autoplay);
+            }
+
+            // Touch/swipe support
+            track.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                isDragging = true;
+            }, { passive: true });
+
+            track.addEventListener('touchend', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                const diff = startX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 50) {
+                    diff > 0 ? goTo(currentIndex + 1) : goTo(currentIndex - 1);
+                }
+            }, { passive: true });
+
+            // Recalculate on resize
+            window.addEventListener('resize', () => {
+                goTo(Math.min(currentIndex, getMaxIndex()));
+            });
+
+            // Init
+            goTo(0);
+            resetAutoplay();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initCarousel('storiesTrack', 'storiesDots');
+            initCarousel('featuresTrack', 'featuresDots');
+            initCarousel('reviewsTrack', 'reviewsDots');
+        });
+
+    </script>
+    
+
+<script>
+    (function() {
+        function localizeReviewCards(data) {
+            (data.reviews || []).forEach(function(r, i) {
+                document.querySelectorAll('[data-localized-review="' + i + ':initial"]').forEach(function(el) {
+                    el.textContent = r.initial;
+                });
+                document.querySelectorAll('[data-localized-review="' + i + ':name"]').forEach(function(el) {
+                    el.textContent = r.full_label + ' ' + r.flag;
+                });
+            });
+            (data.case_studies || []).forEach(function(c, i) {
+                document.querySelectorAll('[data-localized-case="' + i + ':initial"]').forEach(function(el) {
+                    el.textContent = c.initial;
+                });
+                document.querySelectorAll('[data-localized-case="' + i + ':name"]').forEach(function(el) {
+                    el.textContent = c.full_label + ' ' + c.flag;
+                });
+                document.querySelectorAll('[data-localized-case="' + i + ':location"]').forEach(function(el) {
+                    el.textContent = c.city + ', ' + c.country_label;
+                });
+            });
+        }
+
+        function fetchAndLocalize() {
+            fetch('/api/localized-reviews/', { credentials: 'same-origin' })
+                .then(function(r) { return r.ok ? r.json() : null; })
+                .then(function(data) { if (data) localizeReviewCards(data); })
+                .catch(function() { /* network error — leave server-rendered cards */ });
+        }
+
+        // Run after the page is idle so first-paint isn't blocked. The
+        // cookie-consent.js geolocation fetch races us; we retry once after
+        // 1.8s so first-time visitors see localized cards within ~2s even
+        // if our first fetch arrives before /geolocation/ populates the
+        // session.
+        if (window.requestIdleCallback) {
+            requestIdleCallback(fetchAndLocalize, { timeout: 1500 });
+        } else {
+            setTimeout(fetchAndLocalize, 500);
+        }
+        setTimeout(fetchAndLocalize, 1800);
+    })();
+</script>
+
+
+
+    <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init Ie Ts Ms Ee Es Rs capture Ge calculateEventProperties Os register register_once register_for_session unregister unregister_for_session js getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Ds Fs createPersonProfile Ls Ps opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Cs debug I As getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_uBNyTi2CFMuzmT1SZTkka9cpooJc4ggUYl5LyIkn34l', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-05-24',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+        autocapture: false,
+        // Disable $pageleave (auto-fires alongside every $pageview, ~25k/day,
+        // not used in any insight/funnel) and force-disable $web_vitals.
+        // Bare `capture_performance: false` was being overridden by remote
+        // project config; the object form pins it client-side.
+        capture_pageleave: false,
+        capture_performance: { web_vitals: false, network_timing: false },
+        disable_session_recording: true,
+        // Skip the /flags call posthog-js makes on every page load. Nothing in the
+        // browser reads a flag — every A/B test is bucketed server-side in
+        // quiz/views.py, where posthog-python evaluates flags locally (free) using
+        // POSTHOG_PERSONAL_API_KEY. That call was the ENTIRE PostHog bill: ~3.9M
+        // billable requests/month at ~$196, and ~90% of them came from page loads
+        // that never even registered a $pageview (crawlers, instant bounces), since
+        // /flags fires on init while events are batched and flushed later.
+        // Re-enable only if something client-side starts reading flags or surveys —
+        // survey display conditions go through /flags too.
+        advanced_disable_flags: true,
+    })
+</script>
+
+
+
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKMLWBH7"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    
+    <!-- Google tag (gtag.js) event -->
+    <script>
+        console.log('pushed event landing');
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: 'landing'
+            
+            
+        });
+    </script>
+
+    <script>
+    
+
+    
+        posthog.capture('landing');
+    
+
+    
+</script>
+
+
+    <!-- JavaScript for mobile menu -->
+    
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const hamburger = document.getElementById('hamburger');
+
+            mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const hamburger = document.getElementById('hamburger');
+            const header = document.querySelector('header');
+
+            if (!header.contains(event.target)) {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('active');
+            }
+        });
+    </script>
+    
+
+    
+
+
+    
+<!-- Cookie Consent Banner -->
+<!-- Inline z-index (not Tailwind z-[70]) so we don't depend on a CSS rebuild.
+     Must sit above the quiz's bottom-progress bar (z-60) so the banner stays
+     clickable. Below the popup/interstitial overlays (z-100) — those are
+     full-screen and intentionally cover everything during their flow. -->
+<div id="cookie-consent-banner" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg p-4 hidden" style="z-index: 70;">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-sm text-gray-600 text-center sm:text-left">
+            We use cookies to measure site performance and improve your experience. By accepting, you consent to analytics and advertising cookies.
+        </p>
+        <div class="flex gap-2 shrink-0">
+            <button id="cookie-reject" class="btn btn-ghost btn-sm text-gray-600 border border-gray-300">Reject</button>
+            <button id="cookie-accept" class="btn btn-brand btn-sm">Accept</button>
+        </div>
+    </div>
+</div>
+<script>
+    (function() {
+        var STORAGE_KEY = 'cookie_consent';
+        var COUNTRY_KEY = 'cookie_consent_country';
+        // EEA (EU 27 + Iceland, Liechtenstein, Norway) + UK
+        var CONSENT_REQUIRED = [
+            'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+            'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+            'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+            'IS', 'LI', 'NO',
+            'GB'
+        ];
+
+        var SHOWN_KEY = 'cookie_banner_shown_tracked';
+        var bannerCountry = null;
+
+        // Accept-rate tracking. Sent instantly (not batched) because Reject
+        // opts PostHog out right after, which would drop a queued event.
+        function track(eventName) {
+            if (typeof posthog === 'undefined' || typeof posthog.capture !== 'function') return;
+            posthog.capture(eventName, {
+                consent_country: bannerCountry,
+                consent_language: 'en'
+            }, { send_instantly: true });
+        }
+
+        function updateConsent(granted) {
+            var state = granted ? 'granted' : 'denied';
+            gtag('consent', 'update', {
+                'ad_storage': state,
+                'ad_user_data': state,
+                'ad_personalization': state,
+                'analytics_storage': state
+            });
+            // PostHog is opted in by default. Only call opt_out for EEA
+            // users who explicitly reject — early events have already
+            // fired by the time this runs, but at least no new ones do.
+            if (!granted && typeof posthog !== 'undefined' && typeof posthog.opt_out_capturing === 'function') {
+                posthog.opt_out_capturing();
+            }
+        }
+
+        function showBanner(countryCode) {
+            bannerCountry = countryCode;
+            document.getElementById('cookie-consent-banner').classList.remove('hidden');
+            // The banner reappears on every page until a choice is made;
+            // count it once per browser session.
+            try {
+                if (sessionStorage.getItem(SHOWN_KEY)) return;
+                sessionStorage.setItem(SHOWN_KEY, '1');
+            } catch (e) {}
+            track('cookie_banner_shown');
+        }
+
+        function hideBanner() {
+            document.getElementById('cookie-consent-banner').classList.add('hidden');
+        }
+
+        function handleConsentFlow(countryCode) {
+            // Only require consent for EEA + UK users
+            if (CONSENT_REQUIRED.indexOf(countryCode) === -1) {
+                updateConsent(true);
+                return;
+            }
+
+            // EEA/UK: check for saved preference
+            var saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'granted') {
+                updateConsent(true);
+            } else if (saved === 'denied') {
+                // consent stays denied (defaults already set)
+            } else {
+                showBanner(countryCode);
+            }
+        }
+
+        // Check for cached country first
+        var cachedCountry = localStorage.getItem(COUNTRY_KEY);
+        if (cachedCountry) {
+            handleConsentFlow(cachedCountry);
+        } else {
+            // Fetch geolocation, then decide
+            fetch('/geolocation/')
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    var code = (data.country_code || 'US').toUpperCase();
+                    localStorage.setItem(COUNTRY_KEY, code);
+                    handleConsentFlow(code);
+                })
+                .catch(function() {
+                    // On error, assume US (no banner)
+                    localStorage.setItem(COUNTRY_KEY, 'US');
+                    updateConsent(true);
+                });
+        }
+
+        document.getElementById('cookie-accept').addEventListener('click', function() {
+            localStorage.setItem(STORAGE_KEY, 'granted');
+            track('cookie_consent_accepted');
+            updateConsent(true);
+            hideBanner();
+        });
+
+        document.getElementById('cookie-reject').addEventListener('click', function() {
+            localStorage.setItem(STORAGE_KEY, 'denied');
+            track('cookie_consent_rejected');
+            updateConsent(false);
+            hideBanner();
+        });
+    })();
+</script>
+
+    
+    
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"76ed305c36cf4456a4d40d6ec65c4356","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
