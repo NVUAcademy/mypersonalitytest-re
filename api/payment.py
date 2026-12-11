@@ -1,6 +1,6 @@
 """
-GET /payment/  - payment page (collect email, show pricing)
-POST /payment/ - process payment, create order
+GET /api/payment/  - payment page info
+POST /api/payment/ - process payment (demo)
 """
 import json
 
@@ -36,3 +36,6 @@ def handler(request, response):
     response.status = 405
     response.headers["Allow"] = "GET, POST"
     response.send(json.dumps({"error": "Method not allowed"}))
+
+
+app = handler

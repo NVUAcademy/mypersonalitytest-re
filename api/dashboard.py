@@ -1,5 +1,5 @@
 """
-GET /dashboard/
+GET /api/dashboard/
 Show personality test result dashboard.
 """
 import json
@@ -9,12 +9,10 @@ def handler(request, response):
     cookies = getattr(request, "cookies", {}) or {}
     session_id = cookies.get("sessionid")
 
-    # In-memory store is shared with quiz.py via the module-level SESSIONS dict.
-    # Since each serverless function invocation is isolated, we use a module-level
-    # mutable dict imported from quiz.
-    import importlib
-    quiz_mod = importlib.import_module("api.quiz")
-    SESSIONS = quiz_mod.SESSIONS
+    try:
+        from api.init_session import SESSIONS
+    except Exception:
+        SESSIONS = {}
 
     session = SESSIONS.get(session_id) if session_id else None
 
@@ -51,3 +49,6 @@ def handler(request, response):
         }.get(dominant, ""),
         "submitted": True,
     }))
+
+
+app = handler

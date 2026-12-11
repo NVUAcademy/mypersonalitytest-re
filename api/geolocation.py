@@ -58,3 +58,6 @@ def handler(request, response):
             "exchange_rate": 25974.028,
         },
     }))
+
+
+app = handler

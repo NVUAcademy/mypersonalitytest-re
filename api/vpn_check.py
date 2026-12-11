@@ -1,6 +1,6 @@
 """
-POST /vpn-check/
-Fired at >=90% quiz progress. Anti-fraud / progress checkpoint.
+POST /api/vpn-check/
+Progress checkpoint at >=90% quiz progress.
 """
 import json
 
@@ -12,10 +12,12 @@ def handler(request, response):
         response.send(json.dumps({"error": "Method not allowed"}))
         return
 
-    # In production, integrate with a real VPN/IP reputation service.
     response.headers["Content-Type"] = "application/json"
     response.send(json.dumps({
         "ok": True,
         "vpn_detected": False,
         "message": "Progress checkpoint passed.",
     }))
+
+
+app = handler
