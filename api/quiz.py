@@ -6,11 +6,6 @@ import json
 import re
 
 
-try:
-    from api.init_session import SESSIONS
-except Exception:
-    SESSIONS = {}
-
 TRAIT_MAP = {
     "1": ("neuroticism", 1), "2": ("extraversion", 1), "3": ("openness", 1),
     "4": ("agreeableness", 1), "5": ("conscientiousness", 1),
@@ -89,6 +84,47 @@ DESCRIPTIONS = {
 }
 
 
+def _parse_cookies(cookie_header):
+    cookies = {}
+    if not cookie_header:
+        return cookies
+    for part in cookie_header.split(";"):
+        part = part.strip()
+        if "=" in part:
+            k, v = part.split("=", 1)
+            cookies[k] = v
+    return cookies
+
+
+def _read_body(request):
+    try:
+        content_length = int(request.get("CONTENT_LENGTH", 0) or 0)
+    except (ValueError, TypeError):
+        content_length = 0
+    wsgi_input = request.get("wsgi.input")
+    if wsgi_input and content_length > 0:
+        return wsgi_input.read(content_length)
+    return b""
+
+
+def _get_session_data(cookies):
+    raw = cookies.get("session_data")
+    if not raw:
+        return None
+    try:
+        return json.loads(raw)
+    except Exception:
+        return None
+
+
+def _session_headers(session_data):
+    cookie_val = json.dumps(session_data, separators=(",", ":"))
+    return [
+        ("Content-Type", "application/json"),
+        ("Set-Cookie", f"session_data={cookie_val}; HttpOnly; Secure; SameSite=Lax; Path=/"),
+    ]
+
+
 def _compute_personality(answers, gender=None, age_group=None):
     scores = {trait: 0.0 for trait in TRAIT_LABELS}
     counts = {trait: 0 for trait in TRAIT_LABELS}
@@ -119,32 +155,29 @@ def _compute_personality(answers, gender=None, age_group=None):
 
 
 def handler(request, response):
-    cookies = getattr(request, "cookies", {}) or {}
-    session_id = cookies.get("sessionid")
+    cookie_header = request.get("HTTP_COOKIE", "")
+    cookies = _parse_cookies(cookie_header)
+    session_data = _get_session_data(cookies)
 
-    session = None
-    if session_id and session_id in SESSIONS:
-        session = SESSIONS[session_id]
+    if not session_data:
+        response("302 Found", [("Location", "/"), ("Content-Type", "text/html")])
+        return [b""]
 
-    if not session:
-        response.status = 302
-        response.headers["Location"] = "/"
-        response.send("")
-        return
+    method = request.get("REQUEST_METHOD", "")
 
-    if request.method == "GET":
-        response.headers["Content-Type"] = "application/json"
-        response.send(json.dumps({
+    if method == "GET":
+        headers = [("Content-Type", "application/json")]
+        response("200 OK", headers)
+        return [json.dumps({
             "ok": True,
-            "session_id": session_id,
-            "current_url": session.get("current_url"),
+            "session_id": session_data.get("session_id"),
+            "current_url": session_data.get("current_url"),
             "message": "Quiz page served at /quiz/ (static HTML).",
-        }))
-        return
+        }).encode("utf-8")]
 
-    if request.method == "POST":
+    if method == "POST":
         try:
-            body = json.loads(request.body or "{}")
+            body = json.loads(_read_body(request) or b"{}")
         except Exception:
             body = {}
 
@@ -155,9 +188,9 @@ def handler(request, response):
             except Exception:
                 answers = {}
 
-        current_url = session.get("current_url", "")
-        gender = session.get("gender")
-        age_group = session.get("age_group")
+        current_url = session_data.get("current_url", "")
+        gender = session_data.get("gender")
+        age_group = session_data.get("age_group")
         m = re.search(r"[?&]gender=([MF])", current_url)
         if m:
             gender = m.group(1)
@@ -167,26 +200,24 @@ def handler(request, response):
 
         personality, dominant = _compute_personality(answers, gender, age_group)
 
-        session["personality"] = personality
-        session["dominant"] = dominant
-        session["answers"] = answers
-        session["submitted"] = True
-        SESSIONS[session_id] = session
+        session_data["personality"] = personality
+        session_data["dominant"] = dominant
+        session_data["answers"] = answers
+        session_data["submitted"] = True
 
-        response.headers["Content-Type"] = "application/json"
-        response.send(json.dumps({
+        headers = _session_headers(session_data)
+        response("200 OK", headers)
+        return [json.dumps({
             "ok": True,
             "personality": personality,
             "dominant_trait": dominant,
             "dominant_title": TITLES.get(dominant, ""),
             "description": DESCRIPTIONS.get(dominant, ""),
             "redirect": "/dashboard/",
-        }))
-        return
+        }).encode("utf-8")]
 
-    response.status = 405
-    response.headers["Allow"] = "GET, POST"
-    response.send(json.dumps({"error": "Method not allowed"}))
+    response("405 Method Not Allowed", [("Allow", "GET, POST"), ("Content-Type", "application/json")])
+    return [json.dumps({"error": "Method not allowed"}).encode("utf-8")]
 
 
 app = handler

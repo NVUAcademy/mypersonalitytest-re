@@ -6,18 +6,18 @@ import json
 
 
 def handler(request, response):
-    if request.method != "POST":
-        response.status = 405
-        response.headers["Allow"] = "POST"
-        response.send(json.dumps({"error": "Method not allowed"}))
-        return
+    method = request.get("REQUEST_METHOD", "")
+    if method != "POST":
+        response("405 Method Not Allowed", [("Allow", "POST"), ("Content-Type", "application/json")])
+        return [json.dumps({"error": "Method not allowed"}).encode("utf-8")]
 
-    response.headers["Content-Type"] = "application/json"
-    response.send(json.dumps({
+    headers = [("Content-Type", "application/json")]
+    response("200 OK", headers)
+    return [json.dumps({
         "ok": True,
         "vpn_detected": False,
         "message": "Progress checkpoint passed.",
-    }))
+    }).encode("utf-8")]
 
 
 app = handler

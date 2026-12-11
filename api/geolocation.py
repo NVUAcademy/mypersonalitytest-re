@@ -6,14 +6,14 @@ import json
 
 
 def handler(request, response):
-    if request.method != "GET":
-        response.status = 405
-        response.headers["Allow"] = "GET"
-        response.send(json.dumps({"error": "Method not allowed"}))
-        return
+    method = request.get("REQUEST_METHOD", "")
+    if method != "GET":
+        response("405 Method Not Allowed", [("Allow", "GET"), ("Content-Type", "application/json")])
+        return [json.dumps({"error": "Method not allowed"}).encode("utf-8")]
 
-    response.headers["Content-Type"] = "application/json"
-    response.send(json.dumps({
+    headers = [("Content-Type", "application/json")]
+    response("200 OK", headers)
+    return [json.dumps({
         "ip": "14.178.179.190",
         "success": True,
         "type": "IPv4",
@@ -57,7 +57,7 @@ def handler(request, response):
             "plural": "Vietnamese dong",
             "exchange_rate": 25974.028,
         },
-    }))
+    }).encode("utf-8")]
 
 
 app = handler
