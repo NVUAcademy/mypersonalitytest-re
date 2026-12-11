@@ -1733,7 +1733,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             });
         }
 
-        document.getElementById('answers-form').submit();
+        // Submit answers via API instead of form POST
+        fetch('/api/quiz/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                answers: formatAnswersForSubmission(),
+                email: '',
+                quiz_type: 'default',
+            }),
+        })
+        .then(async (r) => {
+            const data = await r.json();
+            if (data.ok && data.redirect) {
+                window.location.href = data.redirect;
+            } else {
+                alert('Không thể nộp bài. Vui lòng thử lại.');
+            }
+        })
+        .catch(() => {
+            alert('Lỗi kết nối khi nộp bài. Vui lòng thử lại.');
+        });
     }
 
     // ── Memory challenge rendering ──

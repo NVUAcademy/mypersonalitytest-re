@@ -484,7 +484,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <script>
         
-        fetch('/geolocation/');
+        fetch('/api/geolocation/');
     </script>
 
     
@@ -495,7 +495,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         // ~7s loading screen above means it finishes long before "Start The
         // Test" is visible — this keeps the CheckoutChamp call off the render
         // path. The CTA still waits on this promise as a safety net.
-        var champSessionReady = fetch("/init-session/", {
+        var champSessionReady = fetch("/api/init-session/", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

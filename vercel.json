@@ -1,6 +1,7 @@
 {
   "version": 2,
   "builds": [
+    { "src": "api/*.py", "use": "@vercel/python" },
     { "src": "*.html", "use": "@vercel/static" },
     { "src": "static/**", "use": "@vercel/static" },
     { "src": "*.json", "use": "@vercel/static" },
@@ -8,10 +9,18 @@
     { "src": "sitemap.xml", "use": "@vercel/static" }
   ],
   "routes": [
+    { "src": "/api/init-session/", "dest": "/api/init_session.py" },
+    { "src": "/api/geolocation/", "dest": "/api/geolocation.py" },
+    { "src": "/api/quiz/", "dest": "/api/quiz.py" },
+    { "src": "/api/vpn-check/", "dest": "/api/vpn_check.py" },
+    { "src": "/api/payment/", "dest": "/api/payment.py" },
+    { "src": "/api/dashboard/", "dest": "/api/dashboard.py" },
     { "src": "/quiz/", "dest": "/quiz.html" },
     { "src": "/guidelines/", "dest": "/index.html" },
     { "src": "/home/", "dest": "/home.html" },
     { "src": "/support/", "dest": "/support.html" },
+    { "src": "/dashboard/", "dest": "/api/dashboard.py" },
+    { "src": "/payment/", "dest": "/api/payment.py" },
     { "src": "/(.+)\\.html", "dest": "/$1.html" },
     { "src": "/static/(.*)", "dest": "/static/$1" },
     { "src": "/(.*\\.json)", "dest": "/$1" },
