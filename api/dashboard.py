@@ -4,6 +4,12 @@ Show personality test result dashboard.
 """
 import json
 
+try:
+    from api.init_session import get_session
+except Exception:
+    def get_session(request):
+        return None
+
 
 TITLES = {
     "openness": "Nhà Du Hành Ý Tưởng",
@@ -22,32 +28,8 @@ DESCRIPTIONS = {
 }
 
 
-def _parse_cookies(cookie_header):
-    cookies = {}
-    if not cookie_header:
-        return cookies
-    for part in cookie_header.split(";"):
-        part = part.strip()
-        if "=" in part:
-            k, v = part.split("=", 1)
-            cookies[k] = v
-    return cookies
-
-
-def _get_session_data(cookies):
-    raw = cookies.get("session_data")
-    if not raw:
-        return None
-    try:
-        return json.loads(raw)
-    except Exception:
-        return None
-
-
 def handler(request, response):
-    cookie_header = request.get("HTTP_COOKIE", "")
-    cookies = _parse_cookies(cookie_header)
-    session_data = _get_session_data(cookies)
+    session_data = get_session(request)
 
     if not session_data or not session_data.get("submitted"):
         response("302 Found", [("Location", "/quiz/"), ("Content-Type", "text/html")])

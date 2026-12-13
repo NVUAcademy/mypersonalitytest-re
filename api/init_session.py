@@ -3,10 +3,19 @@ POST /api/init-session/
 Initializes a session for the quiz.
 Body: {"current_url": "https://..."}
 Response: {"ok": true, "session_id": "<32-hex>"}
+
+Session state travels in a URL-encoded cookie because Vercel serverless
+invocations are stateless: there is no shared memory between requests.
+Only the fields the rest of the flow needs are stored, so the cookie stays
+well under the 4 KB per-cookie browser limit.
 """
 import json
 import uuid
 import re
+from urllib.parse import quote, unquote
+
+
+SESSION_COOKIE = "session_data"
 
 
 def _parse_cookies(cookie_header):
@@ -32,8 +41,31 @@ def _read_body(request):
     return b""
 
 
-def _session_cookie_value(session_data):
-    return json.dumps(session_data, separators=(",", ":"))
+def encode_session(session_data):
+    """Serialize session state into a cookie-safe value."""
+    raw = json.dumps(session_data, separators=(",", ":"))
+    return quote(raw, safe="")
+
+
+def decode_session(raw_value):
+    """Inverse of encode_session; returns None on anything malformed."""
+    if not raw_value:
+        return None
+    try:
+        return json.loads(unquote(raw_value))
+    except Exception:
+        return None
+
+
+def get_session(request):
+    cookies = _parse_cookies(request.get("HTTP_COOKIE", ""))
+    return decode_session(cookies.get(SESSION_COOKIE))
+
+
+def session_headers(session_data):
+    return [
+        ("Set-Cookie", f"{SESSION_COOKIE}={encode_session(session_data)}; HttpOnly; Secure; SameSite=Lax; Path=/"),
+    ]
 
 
 def handler(request, response):
@@ -65,13 +97,7 @@ def handler(request, response):
     if m:
         session_data["age_group"] = m.group(1)
 
-    cookie_val = _session_cookie_value(session_data)
-    headers = [
-        ("Content-Type", "application/json"),
-        ("Set-Cookie", f"session_data={cookie_val}; HttpOnly; Secure; SameSite=Lax; Path=/"),
-        ("Set-Cookie", f"sessionid={session_id}; HttpOnly; Secure; SameSite=Lax; Path=/"),
-        ("Set-Cookie", f"current_url={current_url}; Secure; SameSite=Lax; Path=/"),
-    ]
+    headers = [("Content-Type", "application/json")] + session_headers(session_data)
     response("200 OK", headers)
     return [json.dumps({"ok": True, "session_id": session_id}).encode("utf-8")]
 

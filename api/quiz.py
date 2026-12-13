@@ -5,6 +5,15 @@ POST /api/quiz/ - submit quiz answers, compute personality result
 import json
 import re
 
+try:
+    from api.init_session import get_session, session_headers
+except Exception:
+    def get_session(request):
+        return None
+
+    def session_headers(session_data):
+        return []
+
 
 TRAIT_MAP = {
     "1": ("neuroticism", 1), "2": ("extraversion", 1), "3": ("openness", 1),
@@ -84,18 +93,6 @@ DESCRIPTIONS = {
 }
 
 
-def _parse_cookies(cookie_header):
-    cookies = {}
-    if not cookie_header:
-        return cookies
-    for part in cookie_header.split(";"):
-        part = part.strip()
-        if "=" in part:
-            k, v = part.split("=", 1)
-            cookies[k] = v
-    return cookies
-
-
 def _read_body(request):
     try:
         content_length = int(request.get("CONTENT_LENGTH", 0) or 0)
@@ -105,24 +102,6 @@ def _read_body(request):
     if wsgi_input and content_length > 0:
         return wsgi_input.read(content_length)
     return b""
-
-
-def _get_session_data(cookies):
-    raw = cookies.get("session_data")
-    if not raw:
-        return None
-    try:
-        return json.loads(raw)
-    except Exception:
-        return None
-
-
-def _session_headers(session_data):
-    cookie_val = json.dumps(session_data, separators=(",", ":"))
-    return [
-        ("Content-Type", "application/json"),
-        ("Set-Cookie", f"session_data={cookie_val}; HttpOnly; Secure; SameSite=Lax; Path=/"),
-    ]
 
 
 def _compute_personality(answers, gender=None, age_group=None):
@@ -155,9 +134,7 @@ def _compute_personality(answers, gender=None, age_group=None):
 
 
 def handler(request, response):
-    cookie_header = request.get("HTTP_COOKIE", "")
-    cookies = _parse_cookies(cookie_header)
-    session_data = _get_session_data(cookies)
+    session_data = get_session(request)
 
     if not session_data:
         response("302 Found", [("Location", "/"), ("Content-Type", "text/html")])
@@ -202,10 +179,9 @@ def handler(request, response):
 
         session_data["personality"] = personality
         session_data["dominant"] = dominant
-        session_data["answers"] = answers
         session_data["submitted"] = True
 
-        headers = _session_headers(session_data)
+        headers = [("Content-Type", "application/json")] + session_headers(session_data)
         response("200 OK", headers)
         return [json.dumps({
             "ok": True,
